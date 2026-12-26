@@ -1,0 +1,82 @@
+name: 'Build PS1 mod'
+
+# Builds the engine from the source of this branch (not from an upstream tag)
+# and publishes it together with gamedata, fsgame.ltx and .xrignore.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'src/**'
+      - 'gamedata/**'
+      - 'cmake/**'
+      - '**/CMakeLists.txt'
+      - 'CMakePresets.json'
+      - 'fsgame.ltx'
+      - '.xrignore'
+      - '.github/workflows/build-ps1-mod.yml'
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  ENGINE_PRESET: Engine-x64-Windows
+  ENGINE_BIN_DIR: build/x64/Engine-Windows/bin
+
+jobs:
+  build-mod-engine:
+    name: 'Build mod engine (RelWithDebInfo)'
+
+    runs-on: windows-2022
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Cache packages
+        uses: actions/cache@v6
+        with:
+          key: mod-NuGet-${{ hashFiles('**/Packages.config') }}
+          restore-keys: |
+            mod-NuGet-
+          path: |
+            ~/.nuget/packages
+
+      - name: Configure engine
+        run: |
+          cmake --preset ${{ env.ENGINE_PRESET }}
+
+      - name: Build engine
+        run: |
+          cmake --build --preset ${{ env.ENGINE_PRESET }}-RelWithDebInfo
+
+      - name: Prepare publish layout
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bin = "${{ env.ENGINE_BIN_DIR }}/RelWithDebInfo"
+          New-Item -ItemType Directory -Force bin | Out-Null
+          Get-ChildItem -Path $bin -File |
+            Where-Object { $_.Extension -in '.exe', '.dll' } |
+            Copy-Item -Destination bin
+          if (-not (Test-Path 'bin/xrEngine.exe')) {
+            throw "xrEngine.exe not found in $bin"
+          }
+          Get-ChildItem -Path bin | Format-Table Name, Length
+
+      - name: Upload publish artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: engine-publish-mod-windows-2022-x64-${{ github.sha }}
+          path: |
+            bin/
+            gamedata/
+            .xrignore
+            fsgame.ltx
+          include-hidden-files: true
+          if-no-files-found: error

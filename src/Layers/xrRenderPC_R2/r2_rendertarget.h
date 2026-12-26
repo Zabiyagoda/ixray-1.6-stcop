@@ -222,6 +222,7 @@ public:
 	void PhaseVignette();
 	void PhaseSaturation();
 	void PhaseRaindrops();
+	void PhasePS1();
 	void PhaseActorStateFx();
 
 	void						phase_ssao				();

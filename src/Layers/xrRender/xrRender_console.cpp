@@ -264,6 +264,16 @@ Fvector3	ps_r2_dof					= Fvector3().set(-1.25f, 1.4f, 600.f);
 float		ps_r2_dof_sky				= 30;				//	distance to sky
 float		ps_r2_dof_kernel_size		= 5.0f;						//	7.0f
 
+// PS1 horror look (R2 only, see gamedata/shaders/r2/ps1_filter.ps.hlsl)
+float		ps_r2_ps1_strength			= 1.0f;		// blend amount of the pass, 0 disables it
+float		ps_r2_ps1_pixel				= 3.0f;		// pixel block size in screen pixels
+float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quantisation
+float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
+float		ps_r2_ps1_scanlines			= 0.4f;		// scanline darkening amount
+float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
+float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
+float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
+
 float		ps_r2_def_aref_quality = 115.0f;
 
 float		ps_r3_dyn_wet_surf_near		= 10.f;				// 10.0f
@@ -899,6 +909,14 @@ void		xrRender_initconsole	()
 	CMD3(CCC_Mask32, "r4_enable_tessellation", &ps_r2_ls_flags_ext, R2FLAGEXT_ENABLE_TESSELLATION);
 
 	CMD3(CCC_Mask32, "r4_vslr_enable", &ps_r2_ls_flags_ext, R4FLAG_OFFSCREEN_REFLECTIONS);
+	CMD4(CCC_Float, "r2_ps1_strength", &ps_r2_ps1_strength, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_pixel", &ps_r2_ps1_pixel, 1.f, 8.f);
+	CMD4(CCC_Float, "r2_ps1_colors", &ps_r2_ps1_colors, 0.f, 64.f);
+	CMD4(CCC_Float, "r2_ps1_dither", &ps_r2_ps1_dither, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_scanlines", &ps_r2_ps1_scanlines, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);
 	CMD4(CCC_Float, "r4_vslr_distance", &ps_r4_vslr_distance, 0.4f, 1.f);
 
 	// IX-Ray

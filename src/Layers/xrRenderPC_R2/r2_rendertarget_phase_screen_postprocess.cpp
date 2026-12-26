@@ -4,6 +4,17 @@
 bool UseGasmak = false;
 bool UseRainDrops = false;
 
+namespace
+{
+// Constants for ps1_filter.ps.hlsl, taken from the r2_ps1_* console variables.
+void SetPS1FilterConstants()
+{
+	RCache.set_c("ps1_params", ps_r2_ps1_pixel, ps_r2_ps1_colors, ps_r2_ps1_dither, ps_r2_ps1_scanlines);
+	RCache.set_c("ps1_params2", ps_r2_ps1_vignette, ps_r2_ps1_desat, ps_r2_ps1_strength, 0.f);
+	RCache.set_c("ps1_screen", float(Device.TargetWidth), float(Device.TargetHeight), 0.f, 0.f);
+}
+} // namespace
+
 void CRenderTarget::RenderEffect(ScreenPostProcessType postProcessType) {
 	u_setrt(rt_Generic_0, nullptr, nullptr, nullptr);
 
@@ -33,6 +44,10 @@ void CRenderTarget::RenderEffect(ScreenPostProcessType postProcessType) {
 
 	// Set shader and geometry
 	RCache.set_Element(s_spp->E[postProcessType]);
+	if (postProcessType == ScreenPostProcessType::PS1Filter)
+	{
+		SetPS1FilterConstants();
+	}
 	RCache.set_Geometry(g_combine);
 
 	// Render
@@ -50,6 +65,16 @@ void CRenderTarget::PhaseVignette() {
 
 void CRenderTarget::PhaseSaturation() {
 	RenderEffect(ScreenPostProcessType::Saturation);
+}
+
+void CRenderTarget::PhasePS1()
+{
+	if (ps_r2_ps1_strength <= 0.f)
+	{
+		return;
+	}
+
+	RenderEffect(ScreenPostProcessType::PS1Filter);
 }
 
 void CRenderTarget::PhaseRaindrops()

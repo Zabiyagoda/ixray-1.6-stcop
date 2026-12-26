@@ -29,6 +29,11 @@ void CBlender_SPP::Compile(CBlender_Compile& C)
 			C.r_Pass("null", "procedural_raindrops", false, false, false);
 			break;
 		}
+		case ScreenPostProcessType::PS1Filter:
+		{
+			C.r_Pass("null", "ps1_filter", false, false, false);
+			break;
+		}
 	}
 
 	C.r_Sampler_clf("s_image", r2_RT_albedo);

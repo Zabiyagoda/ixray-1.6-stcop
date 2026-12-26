@@ -146,6 +146,14 @@ extern ECORE_API float		ps_r2_autoexposure_soft_log_k;			// autoexposure soft lo
 extern ECORE_API float		ps_r2_autoexposure_soft_limiter;		// autoexposure soft limiter in EV (for soft log)
 extern ECORE_API float		ps_r2_autoexposure_sensitivity;			// autoexposure sensitivity (for soft log)
 extern ECORE_API float		ps_r2_bloom_amount;						// bloom amount, exposure independant (0.04f)
+extern ECORE_API float		ps_r2_ps1_strength;
+extern ECORE_API float		ps_r2_ps1_pixel;
+extern ECORE_API float		ps_r2_ps1_colors;
+extern ECORE_API float		ps_r2_ps1_dither;
+extern ECORE_API float		ps_r2_ps1_scanlines;
+extern ECORE_API float		ps_r2_ps1_vignette;
+extern ECORE_API float		ps_r2_ps1_desat;
+extern ECORE_API float		ps_r2_ps1_fog;
 extern ECORE_API float		ps_r2_bloom_desaturation;				// bloom desaturation (0.1f)
 extern ECORE_API float		ps_r2_bloom_tint_amount;				// bloom tint amount (0.1f)
 extern ECORE_API Fvector3   ps_r2_bloom_tint_color;					// bloom tint color 

@@ -21,8 +21,8 @@ function mode_4(id)
 	return id == "renderer_r4"
 end
 
-function mode_r2(id)
-	return id == "renderer_r2"
+function mode_ps1(id)
+	return id == "renderer_r1" or id == "renderer_r2"
 end
 
 function opt_video_adv:InitControls(x, y, xml, handler)
@@ -207,15 +207,15 @@ function opt_video_adv:InitControls(x, y, xml, handler)
 	-----------------------------------------------------------------------------
 	-----------------------------------------------------------------------------
 	
-	handler:lineFrame(self, mode_r2, "st_ps1_horror_options")
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_strength", "r2_ps1_strength", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_pixel", "r2_ps1_pixel", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_colors", "r2_ps1_colors", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_dither", "r2_ps1_dither", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_scanlines", "r2_ps1_scanlines", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_vignette", "r2_ps1_vignette", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_desat", "r2_ps1_desat", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
-	handler:addTrack(self, mode_r2, "ui_mm_ps1_fog", "r2_ps1_fog", 0.05, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:lineFrame(self, mode_ps1, "st_ps1_horror_options")
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_strength", "r2_ps1_strength", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_pixel", "r2_ps1_pixel", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_colors", "r2_ps1_colors", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_dither", "r2_ps1_dither", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_scanlines", "r2_ps1_scanlines", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_vignette", "r2_ps1_vignette", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_desat", "r2_ps1_desat", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, mode_ps1, "ui_mm_ps1_fog", "r2_ps1_fog", 0.05, false, "float", true, system_depends.sdNothing, nil, 100)
 
 	handler:lineFrame(self, mode_2, "st_postprocess_options")
 	

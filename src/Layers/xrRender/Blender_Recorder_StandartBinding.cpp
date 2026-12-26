@@ -229,10 +229,10 @@ static cl_VPtexgen		binder_VPtexgen;
 
 // fog
 #if 1 //ndef _EDITOR
-// PS1 fog (R2 only): scales the fog range. Values above 1 make fog denser, 1 keeps the weather value.
+// PS1 fog (R1 and R2): scales the fog range. Values above 1 make fog denser, 1 keeps the weather value.
 static float GetFogFar(float Near, float Far)
 {
-#if RENDER == R_R2
+#if RENDER == R_R1 || RENDER == R_R2
 	return Near + (Far - Near) / std::max(ps_r2_ps1_fog, 0.05f);
 #else
 	return Far;

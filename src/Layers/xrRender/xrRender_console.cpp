@@ -264,7 +264,7 @@ Fvector3	ps_r2_dof					= Fvector3().set(-1.25f, 1.4f, 600.f);
 float		ps_r2_dof_sky				= 30;				//	distance to sky
 float		ps_r2_dof_kernel_size		= 5.0f;						//	7.0f
 
-// PS1 horror look (R2 only, see gamedata/shaders/r2/ps1_filter.ps.hlsl)
+// PS1 horror look (R1 and R2, see gamedata/shaders/r1/ps1_filter.ps.hlsl and r2/ps1_filter.ps.hlsl)
 float		ps_r2_ps1_strength			= 1.0f;		// blend amount of the pass, 0 disables it
 float		ps_r2_ps1_pixel				= 3.0f;		// pixel block size in screen pixels
 float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quantisation

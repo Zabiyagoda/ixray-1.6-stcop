@@ -72,7 +72,7 @@ Now you need to find the latest successful build. This is the most important ste
 ### **Step 4: Downloading the Artifact**
 
 1.  On the run page, scroll down to the **`Artifacts`** section.
-2.  In the list, find the artifact named `engine-publish-windows-latest-x64-...`.
+2.  In the list, find the artifact named `engine-publish-windows-2022-x64-...`.
 3.  Click on the name of the desired artifact to start downloading.
 
 ![Artifacts section](https://github.com/user-attachments/assets/5bfa1e82-ae0a-4283-9817-99937d42b1c6)

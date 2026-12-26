@@ -1,0 +1,152 @@
+name: 'Build IX-RAY COP 1.3.4'
+
+# Builds the IX-RAY 1.6 engine from the 1.3.4 release tag of the upstream
+# repository and packages the Call of Pripyat (COP) assets.
+# Only the COP variant is produced.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 'Tag or branch of ixray-team/ixray-1.6-stcop to build'
+        required: false
+        default: 'r1.3.4'
+        type: string
+  push:
+    branches:
+      - '**'
+
+defaults:
+  run:
+    shell: pwsh
+
+env:
+  SOURCE_REPO: ixray-team/ixray-1.6-stcop
+  SOURCE_REF: ${{ inputs.source_ref || 'r1.3.4' }}
+  GAME_VERSION: '1.3.4'
+  ENGINE_PRESET: Engine-x64-Windows
+  ENGINE_BIN_DIR: build/x64/Engine-Windows/bin
+
+jobs:
+  build-engine:
+    name: 'Build engine (${{ matrix.config }})'
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - RelWithDebInfo
+          - Release
+
+    runs-on: windows-2022
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ env.SOURCE_REF }}
+          fetch-depth: 0
+
+      - name: Cache packages
+        uses: actions/cache@v6
+        with:
+          key: cop-${{ env.GAME_VERSION }}-NuGet-${{ hashFiles('**/Packages.config') }}
+          restore-keys: |
+            cop-${{ env.GAME_VERSION }}-NuGet-
+          path: |
+            ~/.nuget/packages
+
+      - name: Configure engine
+        run: |
+          cmake --preset ${{ env.ENGINE_PRESET }}
+
+      - name: Build engine
+        run: |
+          cmake --build --preset ${{ env.ENGINE_PRESET }}-${{ matrix.config }}
+
+      - name: Collect engine binaries
+        run: |
+          $src = "${{ env.ENGINE_BIN_DIR }}/${{ matrix.config }}"
+          if (-not (Test-Path "$src/xrEngine.exe")) {
+            throw "xrEngine.exe not found in $src"
+          }
+          $dst = "engine-out/${{ matrix.config }}"
+          New-Item -ItemType Directory -Force $dst | Out-Null
+          Get-ChildItem -Path $src -File |
+            Where-Object { $_.Extension -in '.exe', '.dll' } |
+            Copy-Item -Destination $dst
+          Get-ChildItem -Path $dst | Format-Table Name, Length
+
+      - name: Upload engine binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: cop-${{ env.GAME_VERSION }}-engine-${{ matrix.config }}
+          path: engine-out/${{ matrix.config }}/*
+          if-no-files-found: error
+
+      - name: Upload engine symbols
+        if: ${{ matrix.config == 'RelWithDebInfo' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: cop-${{ env.GAME_VERSION }}-engine-symbols-${{ matrix.config }}
+          path: ${{ env.ENGINE_BIN_DIR }}/${{ matrix.config }}/*.pdb
+          if-no-files-found: warn
+
+  package-cop:
+    name: 'Package COP ${{ env.GAME_VERSION }}'
+    needs: [build-engine]
+
+    runs-on: windows-2022
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ env.SOURCE_REF }}
+          fetch-depth: 0
+
+      - name: Download engine binaries
+        uses: actions/download-artifact@v8
+        with:
+          pattern: cop-${{ env.GAME_VERSION }}-engine-*
+          path: engine-artifacts
+
+      - name: Assemble COP packages
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $configs = @('RelWithDebInfo', 'Release')
+          $out = 'packages'
+          New-Item -ItemType Directory -Force $out | Out-Null
+
+          foreach ($config in $configs) {
+            $pkg = Join-Path 'staging' "ixray-cop-$env:GAME_VERSION-$config"
+            New-Item -ItemType Directory -Force $pkg | Out-Null
+
+            # Engine executables and libraries go next to the game data
+            $bin = Join-Path 'engine-artifacts' "cop-$env:GAME_VERSION-engine-$config"
+            if (-not (Test-Path (Join-Path $bin 'xrEngine.exe'))) {
+              throw "xrEngine.exe missing for $config"
+            }
+            Copy-Item -Path (Join-Path $bin '*') -Destination $pkg -Recurse
+
+            # COP game data, filesystem description and ignore rules
+            Copy-Item -Path 'gamedata' -Destination $pkg -Recurse
+            Copy-Item -Path 'fsgame.ltx' -Destination $pkg
+            Copy-Item -Path '.xrignore' -Destination $pkg
+
+            $zip = Join-Path $out "ixray-cop-$env:GAME_VERSION-$config.zip"
+            Compress-Archive -Path (Join-Path $pkg '*') -DestinationPath $zip -Force
+          }
+
+          Get-ChildItem -Path $out | Format-Table Name, Length
+
+      - name: Upload COP packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: ixray-cop-${{ env.GAME_VERSION }}
+          path: packages/*.zip
+          if-no-files-found: error

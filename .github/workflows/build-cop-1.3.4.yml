@@ -1,7 +1,7 @@
 name: 'Build IX-RAY COP 1.3.4'
 
 # Builds the IX-RAY 1.6 engine from the 1.3.4 release tag of the upstream
-# repository and packages the Call of Pripyat (COP) assets.
+# repository and publishes the Call of Pripyat (COP) package.
 # Only the COP variant is produced.
 
 on:
@@ -94,8 +94,8 @@ jobs:
           path: ${{ env.ENGINE_BIN_DIR }}/${{ matrix.config }}/*.pdb
           if-no-files-found: warn
 
-  package-cop:
-    name: 'Package COP 1.3.4'
+  publish-cop:
+    name: 'Publish COP 1.3.4'
     needs: [build-engine]
 
     runs-on: windows-2022
@@ -109,44 +109,29 @@ jobs:
           ref: ${{ env.SOURCE_REF }}
           fetch-depth: 0
 
-      - name: Download engine binaries
+      - name: Get engine binaries
         uses: actions/download-artifact@v8
         with:
-          pattern: cop-${{ env.GAME_VERSION }}-engine-*
-          path: engine-artifacts
+          name: cop-${{ env.GAME_VERSION }}-engine-RelWithDebInfo
+          path: bin
 
-      - name: Assemble COP packages
+      - name: Prepare publish layout
         run: |
           $ErrorActionPreference = 'Stop'
-          $configs = @('RelWithDebInfo', 'Release')
-          $out = 'packages'
-          New-Item -ItemType Directory -Force $out | Out-Null
-
-          foreach ($config in $configs) {
-            $pkg = Join-Path 'staging' "ixray-cop-$env:GAME_VERSION-$config"
-            New-Item -ItemType Directory -Force $pkg | Out-Null
-
-            # Engine executables and libraries go next to the game data
-            $bin = Join-Path 'engine-artifacts' "cop-$env:GAME_VERSION-engine-$config"
-            if (-not (Test-Path (Join-Path $bin 'xrEngine.exe'))) {
-              throw "xrEngine.exe missing for $config"
-            }
-            Copy-Item -Path (Join-Path $bin '*') -Destination $pkg -Recurse
-
-            # COP game data, filesystem description and ignore rules
-            Copy-Item -Path 'gamedata' -Destination $pkg -Recurse
-            Copy-Item -Path 'fsgame.ltx' -Destination $pkg
-            Copy-Item -Path '.xrignore' -Destination $pkg
-
-            $zip = Join-Path $out "ixray-cop-$env:GAME_VERSION-$config.zip"
-            Compress-Archive -Path (Join-Path $pkg '*') -DestinationPath $zip -Force
+          if (-not (Test-Path 'bin/xrEngine.exe')) {
+            throw 'xrEngine.exe missing from downloaded engine binaries'
           }
+          Get-ChildItem -Path 'bin' -Force | Format-Table Name, Length
+          Get-ChildItem -Path 'gamedata' -Force | Select-Object -First 10 | Format-Table Name
 
-          Get-ChildItem -Path $out | Format-Table Name, Length
-
-      - name: Upload COP packages
+      - name: Upload publish artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ixray-cop-${{ env.GAME_VERSION }}
-          path: packages/*.zip
+          name: engine-publish-cop-windows-2022-x64-${{ github.sha }}
+          path: |
+            bin/
+            gamedata/
+            .xrignore
+            fsgame.ltx
+          include-hidden-files: true
           if-no-files-found: error

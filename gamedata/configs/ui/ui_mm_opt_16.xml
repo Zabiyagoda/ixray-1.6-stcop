@@ -57,38 +57,47 @@
         </btn_cancel>
 
         <tab x="11" y="27" width="368" height="38">
-            <button x="1" y="2" width="105" height="25" id="video" stretch="1">
+            <button x="1" y="2" width="72" height="25" id="video" stretch="1">
                 <texture>ui_inGame2_opt_button_1</texture>
-                <text font="letterica18" align="c">ui_mm_video</text>
+                <text font="letterica16" align="c">ui_mm_video</text>
                 <text_color>
                     <e r="200" g="200" b="200"/>
                 </text_color>
             </button>
 
-            <button x="89" y="2" width="104" height="25" id="sound" stretch="1">
+            <button x="74" y="2" width="72" height="25" id="sound" stretch="1">
                 <texture>ui_inGame2_opt_button_1</texture>
-                <text font="letterica18" align="c">ui_mm_sound</text>
+                <text font="letterica16" align="c">ui_mm_sound</text>
                 <text_color>
                     <e r="200" g="200" b="200"/>
                 </text_color>
             </button>
 
-            <button x="176" y="2" width="105" height="25" id="gameplay" stretch="1">
+            <button x="147" y="2" width="72" height="25" id="gameplay" stretch="1">
                 <texture>ui_inGame2_opt_button_1</texture>
-                <text font="letterica18" align="c">ui_mm_gameplay</text>
+                <text font="letterica16" align="c">ui_mm_gameplay</text>
                 <text_color>
                     <e r="200" g="200" b="200"/>
                 </text_color>
             </button>
 
-            <button x="264" y="2" width="103" height="25" id="controls" stretch="1">
+            <button x="220" y="2" width="72" height="25" id="controls" stretch="1">
                 <texture>ui_inGame2_opt_button_2</texture>
-                <text font="letterica18" align="c">ui_mm_controls</text>
+                <text font="letterica16" align="c">ui_mm_controls</text>
                 <text_color>
                     <e r="200" g="200" b="200"/>
                 </text_color>
             </button>
-        </tab>
+        
+			<button x="293" y="2" width="72" height="25" id="ps1" stretch="1">
+				<texture>ui_inGame2_opt_button_1</texture>
+				<text font="letterica16" align="c">ui_mm_ps1_tab</text>
+				<text_color>
+					<e r="200" g="200" b="200"/>
+				</text_color>
+			</button>
+
+		</tab>
 
         <tab_input_type x="11" y="67" width="368" height="38">
 

@@ -1056,4 +1056,7 @@
 	<string id="ui_mm_ps1_fog">
 		<text>Плотность тумана</text>
 	</string>
+	<string id="ui_mm_ps1_tab">
+		<text>Фильтры</text>
+	</string>
 </string_table>

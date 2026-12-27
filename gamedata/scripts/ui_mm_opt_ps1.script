@@ -1,0 +1,34 @@
+class "opt_ps1" (CUIWindow)
+function opt_ps1:__init() super()
+end
+
+function opt_ps1:__finalize()
+end
+
+-- PS1 filter applies to R1 and R2 only; the controls here are inert on R4.
+function ps1_all_modes(render_id)
+	return true
+end
+
+function opt_ps1:InitControls(x, y, xml, handler)
+	self:SetWndPos(vector2():set(x,y))
+	self:SetWndSize(vector2():set(738,416))
+	self:SetAutoDelete(true)
+
+	if xml:NodeExist("frame", 0) then
+		self.bk = xml:InitFrame("frame", self)
+	end
+
+	self.focusList = {}
+	self.scroll_v = xml:InitScrollView("main_dialog:scroll_v", self)
+
+	handler:lineFrame(self, ps1_all_modes, "st_ps1_horror_options")
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_strength", "r2_ps1_strength", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_pixel", "r2_ps1_pixel", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_colors", "r2_ps1_colors", 1, false, "float", true, system_depends.sdNothing):SetNumOfSigns(0)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_dither", "r2_ps1_dither", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_scanlines", "r2_ps1_scanlines", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_vignette", "r2_ps1_vignette", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_desat", "r2_ps1_desat", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
+	handler:addTrack(self, ps1_all_modes, "ui_mm_ps1_fog", "r2_ps1_fog", 0.05, false, "float", true, system_depends.sdNothing, nil, 100)
+end

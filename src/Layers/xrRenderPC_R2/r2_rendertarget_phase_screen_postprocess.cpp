@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/IGame_Menu.h"
 
 bool UseGasmak = false;
 bool UseRainDrops = false;
@@ -69,6 +70,10 @@ void CRenderTarget::PhaseSaturation() {
 
 void CRenderTarget::PhasePS1()
 {
+	// No PS1 look on the loading screen or in the main menu (options included).
+	if (!g_pGameLevel || (g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive()))
+		return;
+
 	if (ps_r2_ps1_strength <= 0.f)
 	{
 		return;

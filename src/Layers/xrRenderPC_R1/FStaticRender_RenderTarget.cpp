@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "FStaticRender_RenderTarget.h"
 #include "../../xrEngine/IGame_Persistent.h"
+#include "../../xrEngine/IGame_Menu.h"
 #include "../xrRender/blender_fxaa.h"
 #include "../xrRender/blender_ps1_filter.h"
 
@@ -236,6 +237,9 @@ void CRenderTarget::phase_fxaa(u32 pass) {
 
 bool CRenderTarget::PS1Enabled()
 {
+	// No PS1 look on the loading screen or in the main menu (options included).
+	if (!g_pGameLevel || (g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive()))
+		return false;
 	return Available() && ps_r2_ps1_strength > 0.f;
 }
 

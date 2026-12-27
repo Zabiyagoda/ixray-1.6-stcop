@@ -233,6 +233,9 @@ static cl_VPtexgen		binder_VPtexgen;
 static float GetFogFar(float Near, float Far)
 {
 #if RENDER == R_R1 || RENDER == R_R2
+	// Fog stays at the weather value on the loading screen and in the main menu.
+	if (!g_pGameLevel || (g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive()))
+		return Far;
 	return Near + (Far - Near) / std::max(ps_r2_ps1_fog, 0.05f);
 #else
 	return Far;

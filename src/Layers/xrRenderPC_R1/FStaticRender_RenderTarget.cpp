@@ -2,7 +2,6 @@
 #include "FStaticRender_RenderTarget.h"
 #include "../../xrEngine/IGame_Persistent.h"
 #include "../xrRender/blender_fxaa.h"
-#include "../xrRender/blender_ps1_filter.h"
 
 extern ENGINE_API bool turn_nvg;
 
@@ -78,9 +77,6 @@ bool CRenderTarget::Create()
 
 	//FXAA
 	s_fxaa.create(b_fxaa, "r1\\fxaa");
-
-	b_ps1 = new CBlender_PS1Filter();
-	s_ps1.create(b_ps1, "r1\\ps1_filter");
 	g_fxaa.create(FVF::F_V, RCache.Vertex.Buffer(), RCache.QuadIB);
 
 	if ((rtHeight!=RCache.get_height()) || (rtWidth!= RCache.get_width()))
@@ -234,47 +230,11 @@ void CRenderTarget::phase_fxaa(u32 pass) {
 	RCache.Render(ERHI_PRIMITIVE_TOPOLOGY::TRIANGLE_LIST, Offset, 0, 4, 0, 2);
 }
 
-bool CRenderTarget::PS1Enabled()
-{
-	return Available() && ps_r2_ps1_strength > 0.f;
-}
-
-void CRenderTarget::phase_ps1(u32 pass)
-{
-	u32 Offset = 0;
-	float _w = float(curWidth);
-	float _h = float(curHeight);
-	float ddw = 1.0f / _w;
-	float ddh = 1.0f / _h;
-
-	GRHI->StateManager->SetCullMode(ERHI_CULLMODE::NONE);
-	RCache.set_Stencil(false);
-
-	FVF::V* pv = (FVF::V*)RCache.Vertex.Lock(4, g_fxaa->vb_stride, Offset);
-	pv->set(ddw - 0.5f, ddh + _h - 0.5f, 0.0f, 0.0f, 1.0f);
-	pv++;
-	pv->set(ddw - 0.5f, ddh - 0.5f, 0.0f, 0.0f, 0.0f);
-	pv++;
-	pv->set(ddw + _w - 0.5f, ddh + _h - 0.5f, 0.0f, 1.0f, 1.0f);
-	pv++;
-	pv->set(ddw + _w - 0.5f, ddh - 0.5f, 0.0f, 1.0f, 0.0f);
-	pv++;
-	RCache.Vertex.Unlock(4, g_fxaa->vb_stride);
-
-	RCache.set_Element(s_ps1->E[pass]);
-	RCache.set_Geometry(g_fxaa);
-	RCache.set_c("screen_res", _w, _h, ddw, ddh);
-	RCache.set_c("ps1_params", ps_r2_ps1_pixel, ps_r2_ps1_colors, ps_r2_ps1_dither, ps_r2_ps1_scanlines);
-	RCache.set_c("ps1_params2", ps_r2_ps1_vignette, ps_r2_ps1_desat, ps_r2_ps1_strength, 0.f);
-	RCache.Render(ERHI_PRIMITIVE_TOPOLOGY::TRIANGLE_LIST, Offset, 0, 4, 0, 2);
-}
-
 
 
 CRenderTarget::~CRenderTarget	()
 {
 	xr_delete(b_fxaa);
-	xr_delete(b_ps1);
 	_RELEASE					(pFB);
 	_RELEASE					(pTempZB);
 	_RELEASE					(ZB);
@@ -384,7 +344,7 @@ bool CRenderTarget::NeedPostProcess()
 bool CRenderTarget::Perform		()
 {
 	return Available() &&
-		(ps_r2_aa_type > 0 || (RImplementation.m_bMakeAsyncSS) || NeedPostProcess() || (frame_distort==(Device.dwFrame-1)) || PS1Enabled());
+		(ps_r2_aa_type > 0 || (RImplementation.m_bMakeAsyncSS) || NeedPostProcess() || (frame_distort==(Device.dwFrame-1)));
 }
 
 #define SHOW(a)		Log			(#a,a);
@@ -452,15 +412,6 @@ void CRenderTarget::End		()
 		RCache.set_RT(RT->pRT);
 		phase_fxaa(1);
 		//RCache.set_Stencil(false);
-	}
-
-	// PS1 horror look: frame -> temp -> frame, before distortion, colour mapping and the combine pass.
-	if (PS1Enabled())
-	{
-		RCache.set_RT(RTTemp->pRT);
-		phase_ps1(0);
-		RCache.set_RT(RT->pRT);
-		phase_ps1(1);
 	}
 
 	// find if distortion is needed at all

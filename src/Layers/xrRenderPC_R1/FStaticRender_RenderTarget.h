@@ -29,6 +29,12 @@ private:
 	IRHIDepthStencilView* ZB;
 	IBlender* b_fxaa;
 
+	// PS1 horror look (see gamedata/shaders/r1/ps1_filter.ps.hlsl)
+	ref_shader s_ps1;
+	IBlender* b_ps1;
+	bool PS1Enabled();
+	void phase_ps1(u32 pass);
+
 	//	Can't implement in a single pass of a shader since
 	//	should be compiled only for the hardware that supports it.
 	ref_shader			s_postprocess[2];	//	Igor: 0 - plain, 1 - colormapped

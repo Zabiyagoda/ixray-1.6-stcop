@@ -10,6 +10,7 @@
 #include "../../xrEngine/Environment.h"
 
 #include "dxRenderDeviceRender.h"
+#include "xrRender_console.h"
 #include "../../xrEngine/IGame_Level.h"
 #include "../../xrEngine/date_time.h"
 // matrices
@@ -228,6 +229,19 @@ static cl_VPtexgen		binder_VPtexgen;
 
 // fog
 #if 1 //ndef _EDITOR
+// PS1 fog (R1 only): scales the fog range. Values above 1 make fog denser, 1 keeps the weather value.
+static float GetFogFar(float Near, float Far)
+{
+#if RENDER == R_R1
+	// Fog stays at the weather value on the loading screen and in the main menu.
+	if (!g_pGameLevel || (g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive()))
+		return Far;
+	return Near + (Far - Near) / std::max(ps_r2_ps1_fog, 0.05f);
+#else
+	return Far;
+#endif
+}
+
 class cl_fog_plane	: public RHIShaderConstant::Setup {
 	u32			marker;
 	Fvector4	result;
@@ -253,7 +267,7 @@ class cl_fog_plane	: public RHIShaderConstant::Setup {
 
 			// Near/Far
 			float A			= g_pGamePersistent->Environment().CurrentEnv->fog_near;
-			float B			= 1/(g_pGamePersistent->Environment().CurrentEnv->fog_far - A);
+			float B			= 1/(GetFogFar(A, g_pGamePersistent->Environment().CurrentEnv->fog_far) - A);
 			result.set		(-plane.x*B, -plane.y*B, -plane.z*B, 1 - (plane.w-A)*B	);								// view-plane
 		}
 		RCache.set_c	(C,result);
@@ -277,7 +291,7 @@ class cl_fog_params	: public RHIShaderConstant::Setup {
 		{
 			// Near/Far
 			float	n		= g_pGamePersistent->Environment().CurrentEnv->fog_near;
-			float	f		= g_pGamePersistent->Environment().CurrentEnv->fog_far;
+			float	f		= GetFogFar(n, g_pGamePersistent->Environment().CurrentEnv->fog_far);
 			float	r		= 1/(f-n);
 			result.set		(-n*r, n, f, r);
 		}

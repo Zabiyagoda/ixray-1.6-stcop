@@ -1,0 +1,22 @@
+; Data-driven post-process settings of the renderer.
+; A mod replaces this file through an add-on, the original game files stay untouched.
+; The values are read once when the renderer starts. Console variables
+; (r2_ps1_*) can still change them at runtime. Keys that are missing keep the built-in defaults.
+
+[ps1]
+; blend amount of the pass, 0 disables it
+strength = 1.0
+; pixel block size in screen pixels (1..8)
+pixel = 3.0
+; colour levels per channel, 0 disables quantisation (0..64)
+colors = 24.0
+; ordered dither amount (0..1)
+dither = 0.6
+; scanline darkening amount (0..1)
+scanlines = 0.4
+; corner darkening amount (0..1)
+vignette = 0.35
+; desaturation amount (0..1)
+desat = 0.3
+; fog density multiplier, 1 keeps the weather value (0.5..3)
+fog = 1.6

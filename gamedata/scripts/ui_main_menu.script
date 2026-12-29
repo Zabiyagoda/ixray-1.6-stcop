@@ -8,10 +8,12 @@
 
 -- Engine log function captured before ixr_logs overrides the global log().
 local MM_DBG_LOG = log or function() end
+MM_DBG_LOG("MMDBG file loaded")
 
 class "main_menu" (CUIScriptWnd)
 
 function main_menu:__init() super()
+	MM_DBG_LOG("MMDBG init start")
 	self.mbox_mode = 0
 	self.main_xml = CScriptXmlInit()
 	self.main_xml:ParseFile("ui_mm_main.xml")

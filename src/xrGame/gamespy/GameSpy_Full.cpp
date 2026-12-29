@@ -21,6 +21,7 @@ CGameSpy_Full::CGameSpy_Full()
 	m_pGS_ATLAS = nullptr;
 
 	m_bServicesAlreadyChecked	= false;
+	m_bGameSpyCore				= false;
 
 	if (Engine.External.hGameSpy == 0)
 		return;
@@ -36,6 +37,7 @@ CGameSpy_Full::CGameSpy_Full()
 	if (Engine.External.hGameSpy != 0)
 	{
 		CoreInitialize();
+		m_bGameSpyCore = true;
 		m_pGS_HTTP = new CGameSpy_HTTP();
 		m_pGS_SB = new CGameSpy_Browser();
 		m_pGS_GP = new CGameSpy_GP();
@@ -47,7 +49,7 @@ CGameSpy_Full::CGameSpy_Full()
 
 CGameSpy_Full::~CGameSpy_Full()
 {
-	if (Engine.External.hGameSpy != 0)
+	if (m_bGameSpyCore)
 	{
 		delete_data(m_pGSA);
 		delete_data(m_pGS_HTTP);
@@ -72,7 +74,7 @@ void CGameSpy_Full::LoadGameSpy()
 
 void CGameSpy_Full::Update()
 {
-	if (Engine.External.hGameSpy == 0)
+	if (!m_bGameSpyCore)
 		return;
 
 	if (!m_bServicesAlreadyChecked)
@@ -89,5 +91,8 @@ void CGameSpy_Full::Update()
 
 const char* CGameSpy_Full::GetGameVersion()
 {
+	if (!m_bGameSpyCore)
+		return "";
+
 	return xrGS_GetGameVersion();
 };

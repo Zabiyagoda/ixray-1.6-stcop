@@ -866,7 +866,7 @@ void CMainMenu::OnConnectToMasterServerOkClicked(CUIWindow*, void*)
 const char* CMainMenu::GetGSVer()
 {
 	static string256	buff;
-	if(m_pGameSpyFull && Engine.External.hGameSpy != 0)
+	if(m_pGameSpyFull && m_pGameSpyFull->IsGameSpyCoreReady())
 	{
 		xr_strcpy(buff, m_pGameSpyFull->GetGameVersion());
 	}

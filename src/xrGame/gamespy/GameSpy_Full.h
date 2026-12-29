@@ -16,9 +16,14 @@ class CGameSpy_Full
 	void	LoadGameSpy();
 
 	bool	m_bServicesAlreadyChecked;
+	// True only when the MP subsystem was built and its functions were loaded.
+	// Builds without XR_MP_BUILD still load xrGameSpy.dll if it is present, but no function pointers are set.
+	bool	m_bGameSpyCore;
 public:
 	CGameSpy_Full	();
 	~CGameSpy_Full	();
+
+	bool	IsGameSpyCoreReady	() const { return m_bGameSpyCore; };
 
 	CGameSpy_Available*	GetGameSpyAvailable	() const { return m_pGSA; };
 	CGameSpy_HTTP*		GetGameSpyHTTP		() const { return m_pGS_HTTP; };

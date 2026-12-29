@@ -10,6 +10,8 @@
 #include "pch_script.h"
 #include "object_item_script.h"
 #include "object_factory.h"
+#include "ai_space.h"
+#include "../xrScripts/script_engine.h"
 
 #ifndef NO_XR_GAME
 #	include "attachable_item.h"
@@ -24,8 +26,14 @@ ObjectFactory::CLIENT_BASE_CLASS *CObjectItemScript::client_object	() const
 		Msg		("! Cannot create client object of script class [%s]: %s", script_clsid().c_str(), e.what());
 		return	(0);
 	}
+	catch(const char* error_message) {
+		Msg		("! Cannot create client object of script class [%s]: %s", script_clsid().c_str(), error_message ? error_message : "(empty message)");
+		return	(0);
+	}
 	catch(...) {
-		Msg		("! Cannot create client object of script class [%s]", script_clsid().c_str());
+		// luabind errors carry no C++ message; the Lua error object is usually left on top of the stack.
+		lua_State* L = ai().script_engine().lua();
+		Msg		("! Cannot create client object of script class [%s]: %s", script_clsid().c_str(), lua_isstring(L, -1) ? lua_tostring(L, -1) : "(no error message)");
 		return	(0);
 	}
 	R_ASSERT	(object);

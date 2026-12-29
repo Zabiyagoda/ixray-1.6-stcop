@@ -410,9 +410,15 @@ void CLocatorAPI::ProcessArchive(const char* _path, const char* base_path)
 	}
 	
 	if(bProcessArchiveLoading || Core.ParamsData.test(ECoreParams::auto_load_arch))
+	{
+		Msg("* Archive loaded: %s", A.path.c_str());
 		LoadArchive				(A, base_path);
+	}
 	else
+	{
+		Msg("! Archive skipped (header auto_load = false): %s", A.path.c_str());
 		A.close					();
+	}
 }
 
 void CLocatorAPI::unload_archive(CLocatorAPI::archive& A)

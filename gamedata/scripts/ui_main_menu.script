@@ -6,8 +6,8 @@
 -- Author:      Serhiy Vynnychenko (narrator@gsc-game.kiev.ua)
 -- Version:     0.9
 
--- Engine log function captured before ixr_logs overrides the global log().
-local MM_DBG_LOG = log or function() end
+-- SemiLog writes straight to the engine log. The global log() is replaced by ixray_global.script and only prints when DebugLog is set.
+local MM_DBG_LOG = SemiLog or function() end
 MM_DBG_LOG("MMDBG file loaded")
 
 class "main_menu" (CUIScriptWnd)

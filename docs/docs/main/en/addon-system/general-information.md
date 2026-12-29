@@ -72,6 +72,25 @@ RegisterScriptCallback("save", my_script.save)     --// calls code during actor:
 
 ![image](https://github.com/user-attachments/assets/f0c93315-5efe-4cf1-b953-a893e0d5d45c)
 
+### Disabling addons without reinstalling the engine
+
+Create `disabled.txt` in the addons directory (`ixr_addons\\`). Put one addon name per line; the name is the `name:` value from `addon.init`, or the folder name when `name:` is absent. Lines starting with `#` are comments. Listed addons are not discovered, so none of their files are mounted. Removing a line re-enables the addon.
+
+```text
+# ixr_addons\\disabled.txt
+my_graphics_mod
+```
+
+### Conflict log
+
+When an addon file replaces a file that was already registered, the engine logs it:
+
+```text
+* Addon file 'ixr_addons\\my_mod\\textures\\x.dds' overrides 'game file'
+```
+
+The later mounted addon wins. Find the conflicting addon in the log and disable it with `disabled.txt`.
+
 ## Systems for working with addons
 
 * [XMLOverride](../configs/xml-override.md)

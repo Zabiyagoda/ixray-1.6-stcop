@@ -59,6 +59,25 @@ RegisterScriptCallback("save", my_script.save)     --// вызывает код 
 
 ![image](https://github.com/user-attachments/assets/f0c93315-5efe-4cf1-b953-a893e0d5d45c)
 
+### Отключение аддонов без переустановки движка
+
+Создайте файл `disabled.txt` в папке аддонов (`ixr_addons\\`). В каждой строке укажите имя аддона: значение `name:` из `addon.init` или имя папки, если `name:` не задан. Строки, начинающиеся с `#`, считаются комментариями. Перечисленные аддоны не находятся, поэтому их файлы не монтируются. Удаление строки снова включает аддон.
+
+```text
+# ixr_addons\\disabled.txt
+my_graphics_mod
+```
+
+### Журнал конфликтов
+
+Когда файл аддона заменяет уже зарегистрированный файл, движок пишет в лог:
+
+```text
+* Addon file 'ixr_addons\\my_mod\\textures\\x.dds' overrides 'game file'
+```
+
+Побеждает аддон, смонтированный позже. Найдите конфликтующий аддон в логе и отключите его через `disabled.txt`.
+
 ## Системы для работы аддонов
 * [XMLOverride](../configs/xml-override.md)
 * [DLTX](../configs/dltx.md)

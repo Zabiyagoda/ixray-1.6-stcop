@@ -4,6 +4,7 @@
 #include "EngineExternal.h"
 #include <FormatParsers/YAML/xr_yaml_reader.h>
 #include <filesystem>
+#include <fstream>
 
 XRCORE_API CAddonManager* GAddonsManager = nullptr;
 
@@ -28,6 +29,8 @@ void CAddonManager::CollectAddons()
         return;
     }
 
+    ReadDisabledList(AddonsRoot);
+
     auto options = std::filesystem::directory_options::follow_directory_symlink;
     for (auto& Entry : std::filesystem::recursive_directory_iterator(AddonsRoot.c_str(), options))
     {
@@ -41,6 +44,53 @@ void CAddonManager::CollectAddons()
             ReadMetaInfo(Entry.path().string().c_str());
         }
     }
+}
+
+void CAddonManager::ReadDisabledList(const xr_string& AddonsRoot)
+{
+    DisabledAddons.clear();
+
+    const std::filesystem::path ListPath = std::filesystem::path(AddonsRoot.c_str()) / DisabledListFile;
+    std::ifstream Input(ListPath);
+    if (!Input)
+    {
+        return;
+    }
+
+    std::string Line;
+    while (std::getline(Input, Line))
+    {
+        if (const auto Comment = Line.find('#'); Comment != std::string::npos)
+        {
+            Line.erase(Comment);
+        }
+
+        const auto First = Line.find_first_not_of(" \t\r\n");
+        if (First == std::string::npos)
+        {
+            continue;
+        }
+
+        const auto Last = Line.find_last_not_of(" \t\r\n");
+        DisabledAddons.push_back(xr_string(Line.substr(First, Last - First + 1).c_str()));
+    }
+
+    if (!DisabledAddons.empty())
+    {
+        Msg("Addons listed in %s: %zu", ListPath.string().c_str(), DisabledAddons.size());
+    }
+}
+
+bool CAddonManager::IsDisabled(const shared_str& AddonName) const
+{
+    for (const auto& Name : DisabledAddons)
+    {
+        if (stricmp(*AddonName, Name.c_str()) == 0)
+        {
+            return true;
+        }
+    }
+    return false;
 }
 
 void CAddonManager::ReadMetaInfo(const xr_string& InitFile)
@@ -113,6 +163,12 @@ void CAddonManager::ReadMetaInfo(const xr_string& InitFile)
                 Addon.Dependencies.push_back(DependsNode.as<std::string>().c_str());
             }
         }
+    }
+
+    if (IsDisabled(Addon.AddonName))
+    {
+        Msg("# Add-on `%s` is disabled in %s", Addon.AddonName.c_str(), DisabledListFile);
+        return;
     }
 
     if (Addon.Platforms.contains(currentPlatform.c_str()))

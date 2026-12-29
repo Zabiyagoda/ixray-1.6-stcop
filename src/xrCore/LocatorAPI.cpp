@@ -100,6 +100,12 @@ void CLocatorAPI::Register(const char* name, u32 vfs, u32 crc, u32 ptr, u32 size
 
 	if (I != m_files.end()) 
 	{
+		// Log only real replacements: rescans re-register the same addon file.
+		if (IsAddonPhase && desc.wrap != nullptr && (I->wrap == nullptr || strcmp(I->wrap, desc.wrap) != 0))
+		{
+			Msg("* Addon file '%s' overrides '%s'", desc.wrap, I->wrap ? I->wrap : "game file");
+		}
+
 		desc.name		= I->name;
 
 		// sad but true, performance option

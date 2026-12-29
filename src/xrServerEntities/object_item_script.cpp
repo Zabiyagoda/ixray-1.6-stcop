@@ -20,7 +20,12 @@ ObjectFactory::CLIENT_BASE_CLASS *CObjectItemScript::client_object	() const
 	try {
 		object	= luabind::object_cast<ObjectFactory::CLIENT_SCRIPT_BASE_CLASS*>(m_client_creator(),luabind::adopt<0>());
 	}
+	catch(const std::exception& e) {
+		Msg		("! Cannot create client object of script class [%s]: %s", script_clsid().c_str(), e.what());
+		return	(0);
+	}
 	catch(...) {
+		Msg		("! Cannot create client object of script class [%s]", script_clsid().c_str());
 		return	(0);
 	}
 	R_ASSERT	(object);

@@ -198,6 +198,7 @@ void CMainMenu::Activate	(bool bActivate)
 		if(!ReloadUI())
 		{
 			// Undo the pause taken above, otherwise the game stays paused with no menu.
+			Msg								("! CMainMenu::Activate: ReloadUI failed, menu is not shown");
 			Device.Pause					(false, false, true, "mm_activate1");
 			return;
 		}

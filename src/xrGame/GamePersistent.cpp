@@ -700,6 +700,7 @@ void CGamePersistent::update_logo_intro()
 		xr_delete				(m_intro);
 		Msg("intro_delete ::update_logo_intro");
 		Console->Execute		("main_menu on");
+		Msg								("* update_logo_intro: main_menu on returned");
 	}else
 	if(!m_intro)
 	{

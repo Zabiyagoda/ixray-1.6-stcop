@@ -1415,6 +1415,7 @@ public:
 			return;
 		}
 		MainMenu()->Activate(bWhatToDo);
+		Msg								("* main_menu: Activate(%s) returned", bWhatToDo ? "on" : "off");
 	}
 };
 

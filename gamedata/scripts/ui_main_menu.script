@@ -6,27 +6,30 @@
 -- Author:      Serhiy Vynnychenko (narrator@gsc-game.kiev.ua)
 -- Version:     0.9
 
+-- Engine log function captured before ixr_logs overrides the global log().
+local MM_DBG_LOG = log or function() end
+
 class "main_menu" (CUIScriptWnd)
 
 function main_menu:__init() super()
 	self.mbox_mode = 0
 	self.main_xml = CScriptXmlInit()
 	self.main_xml:ParseFile("ui_mm_main.xml")
-	printf("MMDBG init parsed")
+	MM_DBG_LOG("MMDBG init parsed")
 
 	SendScriptCallback("main_menu_on_init", self)
-	printf("MMDBG init callback done")
+	MM_DBG_LOG("MMDBG init callback done")
 
     self:InitControls()
-	printf("MMDBG init controls done")
+	MM_DBG_LOG("MMDBG init controls done")
 
     self:InitCallBacks()
-	printf("MMDBG init callbacks done")
+	MM_DBG_LOG("MMDBG init callbacks done")
 	
 	RegisterScriptCallback("on_localization_change", self)
 	
     xr_s.on_main_menu_on()
-	printf("MMDBG init end")     						 --' Distemper 03.2008 --
+	MM_DBG_LOG("MMDBG init end")     						 --' Distemper 03.2008 --
 end
 
 function main_menu:Update()
@@ -59,23 +62,23 @@ end
 
 function main_menu:InitControls()
 	self:SetWndRect	(Frect():set(0,0,1024,768))
-	printf("MMDBG ctl rect")
+	MM_DBG_LOG("MMDBG ctl rect")
 
     self.main_xml:InitStatic("background", self)
-	printf("MMDBG ctl background")
+	MM_DBG_LOG("MMDBG ctl background")
     self.shniaga = self.main_xml:InitMMShniaga("shniaga_wnd", self)
-	printf("MMDBG ctl shniaga")
+	MM_DBG_LOG("MMDBG ctl shniaga")
 
 	self.message_box = CUIMessageBoxEx()
 	self:Register(self.message_box, "msg_box")
-	printf("MMDBG ctl msgbox")
+	MM_DBG_LOG("MMDBG ctl msgbox")
 
 	local _ver = self.main_xml:InitStatic("static_version", self)
-	printf("MMDBG ctl ver static")
+	MM_DBG_LOG("MMDBG ctl ver static")
 	local mm = _G.main_menu.get_main_menu()
-	printf("MMDBG ctl get_main_menu")
+	MM_DBG_LOG("MMDBG ctl get_main_menu")
 	_ver:TextControl():SetText("ver. " .. mm:GetGSVer())
-	printf("MMDBG ctl ver text")
+	MM_DBG_LOG("MMDBG ctl ver text")
 	
 	-- IX-Ray start
 	if self.main_xml:NodeExist("english_lang", 0) then
@@ -100,9 +103,9 @@ function main_menu:InitControls()
 	else
 		gamepad_led(255, 255, 0)
 	end
-	printf("MMDBG ctl led")
+	MM_DBG_LOG("MMDBG ctl led")
 	SendScriptCallback("main_menu_on_init_controlls", self)
-	printf("MMDBG ctl callback")
+	MM_DBG_LOG("MMDBG ctl callback")
 	
 	action_repeaters():Register(self, key_bindings.kUI_DOWN,0,0)
 	action_repeaters():Register(self, key_bindings.kUI_UP,0,0)

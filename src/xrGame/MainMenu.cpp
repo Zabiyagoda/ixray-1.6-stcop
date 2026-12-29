@@ -195,7 +195,12 @@ void CMainMenu::Activate	(bool bActivate)
 
 		m_Flags.set					(flRestoreCursor,GetUICursor().IsVisible());
 
-		if(!ReloadUI())				return;
+		if(!ReloadUI())
+		{
+			// Undo the pause taken above, otherwise the game stays paused with no menu.
+			Device.Pause					(false, false, true, "mm_activate1");
+			return;
+		}
 
 		m_Flags.set					(flRestoreConsole,Console->bVisible);
 
@@ -549,8 +554,8 @@ void CMainMenu::OnFrame()
 		Fvector2 newRatio	= Fvector2().set((float)Device.TargetWidth, (float)Device.TargetHeight);
 		if(!newRatio.similar(m_activatedScreenRatio))
 		{
-			ReloadUI();
-			m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, nullptr);
+			if(ReloadUI())
+				m_startDialog->SendMessage(m_startDialog, MAIN_MENU_RELOADED, nullptr);
 		}
 	}
 }

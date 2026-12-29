@@ -54,7 +54,7 @@
 		</btn_cancel>
 
 		<tab x="14" y="27" width="461" height="38">
-			<button x="2" y="2" width="90" height="25" id="video">
+			<button x="2" y="2" width="131" height="25" id="video">
 				<texture>ui_inGame2_opt_button_1</texture>
 				<text font="letterica18" align="c">ui_mm_video</text>
 				<text_color>
@@ -62,7 +62,7 @@
 				</text_color>
 			</button>
 
-			<button x="94" y="2" width="90" height="25" id="sound">
+			<button x="111" y="2" width="131" height="25" id="sound">
 				<texture>ui_inGame2_opt_button_1</texture>
 				<text font="letterica18" align="c">ui_mm_sound</text>
 				<text_color>
@@ -70,7 +70,7 @@
 				</text_color>
 			</button>
 
-			<button x="186" y="2" width="90" height="25" id="gameplay">
+			<button x="221" y="2" width="131" height="25" id="gameplay">
 	            <texture>ui_inGame2_opt_button_1</texture>
 	            <text font="letterica18" align="c">ui_mm_gameplay</text>
 				<text_color>
@@ -78,22 +78,13 @@
 				</text_color>
 			</button>
 
-			<button x="278" y="2" width="90" height="25" id="controls">
+			<button x="330" y="2" width="129" height="25" id="controls">
 	            <texture>ui_inGame2_opt_button_2</texture>
 	            <text font="letterica18" align="c">ui_mm_controls</text>
 				<text_color>
 					<e r="170" g="170" b="170"/>
 				</text_color>
 			</button>
-		
-			<button x="370" y="2" width="90" height="25" id="ps1">
-				<texture>ui_inGame2_opt_button_1</texture>
-				<text font="letterica18" align="c">ui_mm_ps1_tab</text>
-				<text_color>
-					<e r="200" g="200" b="200"/>
-				</text_color>
-			</button>
-
 		</tab>
 
         <tab_input_type x="11" y="67" width="368" height="38">

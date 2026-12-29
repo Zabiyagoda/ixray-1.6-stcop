@@ -306,8 +306,6 @@ void	CRenderTarget::phase_combine	()
 		PhaseAberration();
 		RCache.set_Stencil(false);
 	}
-	PhasePS1();
-	RCache.set_Stencil(false);
 
 	const bool MenuActive = g_pGamePersistent && g_pGamePersistent->m_pMainMenu && g_pGamePersistent->m_pMainMenu->IsActive();
 	if (!MenuActive && g_ScreenEffects.PassCount > 0)

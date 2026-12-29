@@ -1029,34 +1029,4 @@
 	<string id="procedural">
 		<text>Procedural</text>
 	</string>
-	<string id="st_ps1_horror_options">
-		<text>PS1 horror look</text>
-	</string>
-	<string id="ui_mm_ps1_strength">
-		<text>PS1 filter strength (0 = off)</text>
-	</string>
-	<string id="ui_mm_ps1_pixel">
-		<text>Pixel size</text>
-	</string>
-	<string id="ui_mm_ps1_colors">
-		<text>Colour levels (0 = off)</text>
-	</string>
-	<string id="ui_mm_ps1_dither">
-		<text>Dithering</text>
-	</string>
-	<string id="ui_mm_ps1_scanlines">
-		<text>Scanlines</text>
-	</string>
-	<string id="ui_mm_ps1_vignette">
-		<text>Vignette</text>
-	</string>
-	<string id="ui_mm_ps1_desat">
-		<text>Desaturation</text>
-	</string>
-	<string id="ui_mm_ps1_fog">
-		<text>Fog density</text>
-	</string>
-	<string id="ui_mm_ps1_tab">
-		<text>Filters</text>
-	</string>
 </string_table>

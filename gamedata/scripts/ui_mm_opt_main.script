@@ -77,13 +77,6 @@ function options_dialog:InitControls()
 	self.dialog:AttachChild		(self.dlg_video_adv)
 	self.xml:InitWindow			("tab_size", 0, self.dlg_video_adv)
 
-	self.dlg_ps1					= ui_mm_opt_ps1.opt_ps1()
-	self.dlg_ps1:SetWindowName("dlg_ps1")
-	self.dlg_ps1:InitControls(0,0, self.xml, self)
-	self.dlg_ps1:Show			(false)
-	self.dialog:AttachChild		(self.dlg_ps1)
-	self.xml:InitWindow			("tab_size", 0, self.dlg_ps1)
-
 	self.dlg_controls_gamepad	= ui_mm_opt_controls_gamepad.opt_controls_gamepad()
 	self.dlg_controls_gamepad:SetWindowName("dlg_controls_gamepad")
 	self.dlg_controls_gamepad:InitControls(0,0, self.xml, self)
@@ -259,7 +252,6 @@ function options_dialog:OnTabChange()
 	self.dlg_gameplay:Show	(false)
 	self.dlg_controls:Show	(false)
 	self.dlg_video_adv:Show	(false)
-	self.dlg_ps1:Show	(false)
 	self.dlg_controls_gamepad:Show	(false)
 	
 	self.focusIndex = 1
@@ -273,8 +265,6 @@ function options_dialog:OnTabChange()
 		self.dlg_sound:Show(true)
 	elseif ids == "gameplay" then
 		self.dlg_gameplay:Show(true)
-	elseif ids == "ps1" then
-		self.dlg_ps1:Show(true)
 	elseif ids == "controls" then
 		if self.tab_input:GetActiveId() == "keyboard_mouse" then
 			self.dlg_controls:Show(true)
@@ -599,8 +589,6 @@ function options_dialog:GetTabFromId(tabId)
 		return self.dlg_gameplay
 	elseif tabId == "controls" then
 		return self.dlg_controls
-	elseif tabId == "ps1" then
-		return self.dlg_ps1
 	end
 	
 	return nil
@@ -920,8 +908,6 @@ function options_dialog:GetPropsName(wnd)
 		return "mm_opt_controls"
 	elseif wnd:WindowName() == "dlg_controls_gamepad" then
 		return "mm_opt_controls_gamepad"
-	elseif wnd:WindowName() == "dlg_ps1" then
-		return "mm_opt_ps1"
 	end
 	return ""
 end

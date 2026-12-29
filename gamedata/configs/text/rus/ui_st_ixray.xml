@@ -1029,34 +1029,4 @@
 	<string id="procedural">
 		<text>Процедурные</text>
 	</string>
-	<string id="st_ps1_horror_options">
-		<text>PS1 хоррор</text>
-	</string>
-	<string id="ui_mm_ps1_strength">
-		<text>Сила PS1-фильтра (0 = выкл.)</text>
-	</string>
-	<string id="ui_mm_ps1_pixel">
-		<text>Размер пикселя</text>
-	</string>
-	<string id="ui_mm_ps1_colors">
-		<text>Уровни цвета (0 = выкл.)</text>
-	</string>
-	<string id="ui_mm_ps1_dither">
-		<text>Дизеринг</text>
-	</string>
-	<string id="ui_mm_ps1_scanlines">
-		<text>Сканлайны</text>
-	</string>
-	<string id="ui_mm_ps1_vignette">
-		<text>Виньетка</text>
-	</string>
-	<string id="ui_mm_ps1_desat">
-		<text>Обесцвечивание</text>
-	</string>
-	<string id="ui_mm_ps1_fog">
-		<text>Плотность тумана</text>
-	</string>
-	<string id="ui_mm_ps1_tab">
-		<text>Фильтры</text>
-	</string>
 </string_table>

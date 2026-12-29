@@ -1,4 +1,4 @@
-name: 'Build PS1 mod'
+name: 'Build mod engine'
 
 # Builds the engine from the source of this branch (not from an upstream tag)
 # and publishes it together with gamedata, fsgame.ltx and .xrignore.
@@ -16,7 +16,7 @@ on:
       - 'CMakePresets.json'
       - 'fsgame.ltx'
       - '.xrignore'
-      - '.github/workflows/build-ps1-mod.yml'
+      - '.github/workflows/build-mod-engine.yml'
 
 defaults:
   run:

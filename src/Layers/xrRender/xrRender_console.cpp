@@ -277,7 +277,7 @@ float		ps_r2_lowpoly_near				= 8.f;		// distance where the effect starts (m)
 float		ps_r2_lowpoly_far				= 40.f;		// distance of full strength (m)
 float		ps_r2_lowpoly_near_strength		= 0.15f;	// strength close to the camera
 float		ps_r2_lowpoly_far_strength		= 1.0f;		// strength far away
-float		ps_r2_lowpoly_shade				= 0.15f;	// facet brightness variation
+float		ps_r2_lowpoly_shade				= 0.05f;	// facet brightness variation
 float		ps_r2_lowpoly_scale				= 1.0f;		// overall strength multiplier for all R1 textures, 0 disables
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
@@ -334,6 +334,8 @@ void xrRender_load_postprocess_config()
 		ps_r2_ps1_fog_max_distance = ps1_read_float(ini, "fog_max_distance", ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
 		ps_r2_sky_brightness = pp_read_float(ini, "sky", "brightness", ps_r2_sky_brightness, 0.f, 1.f);
 		ps_r2_sky_desat = pp_read_float(ini, "sky", "desat", ps_r2_sky_desat, 0.f, 1.f);
+		ps_hud_brightness = pp_read_float(ini, "hud", "brightness", ps_hud_brightness, 0.f, 1.f);
+		ps_hud_desat = pp_read_float(ini, "hud", "desat", ps_hud_desat, 0.f, 1.f);
 	}
 	FS.r_close(R);
 }
@@ -991,6 +993,8 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_ps1_fog_max_distance", &ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
 	CMD4(CCC_Float, "r2_sky_brightness", &ps_r2_sky_brightness, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_sky_desat", &ps_r2_sky_desat, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_hud_brightness", &ps_hud_brightness, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_hud_desat", &ps_hud_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r4_vslr_distance", &ps_r4_vslr_distance, 0.4f, 1.f);
 
 	// IX-Ray

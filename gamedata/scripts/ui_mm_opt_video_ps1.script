@@ -36,4 +36,8 @@ function opt_video_ps1:InitControls(x, y, xml, handler)
 	handler:lineFrame(self, nil, "ui_mm_ps1_sky")
 	handler:addTrack(self, true, "ui_mm_ps1_sky_brightness", "r2_sky_brightness", 0.01, false, "float", true, system_depends.sdNothing)
 	handler:addTrack(self, true, "ui_mm_ps1_sky_desat", "r2_sky_desat", 0.01, false, "float", true, system_depends.sdNothing)
+
+	handler:lineFrame(self, nil, "ui_mm_ps1_hud")
+	handler:addTrack(self, true, "ui_mm_ps1_hud_brightness", "r2_hud_brightness", 0.01, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_hud_desat", "r2_hud_desat", 0.01, false, "float", true, system_depends.sdNothing)
 end

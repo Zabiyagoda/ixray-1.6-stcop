@@ -978,4 +978,13 @@
 	<string id="ui_mm_ps1_sky_desat">
 		<text>Обесцвечивание неба</text>
 	</string>
+	<string id="ui_mm_ps1_hud">
+		<text>Интерфейс (HUD)</text>
+	</string>
+	<string id="ui_mm_ps1_hud_brightness">
+		<text>Яркость HUD</text>
+	</string>
+	<string id="ui_mm_ps1_hud_desat">
+		<text>Обесцвечивание HUD</text>
+	</string>
 </string_table>

@@ -84,6 +84,8 @@ float3 LowPolyBase(float3 orig, float2 uv, float fogFactor)
     float shade;
     float3 facet = LowPolyFacetColor(uv, lowpoly_params.x, shade);
     facet *= 1.0f + (shade - 0.5f) * 2.0f * lowpoly_params.w;
+    // Never brighter than the texel itself, so no facet stands out as a light spot.
+    facet = min(facet, orig * 1.1f + 0.02f);
     return lerp(orig, facet, s);
 }
 

@@ -70,8 +70,27 @@ const char* dxUIRender::UpdateShaderName(const char* tex_name, const char* sh_na
 	return sh_name;
 }
 
+// In-game HUD: desaturate, darken and push slightly towards a muted grey-olive.
+static u32 HudTintColor(u32 C)
+{
+	const float r = color_get_R(C) / 255.0f;
+	const float g = color_get_G(C) / 255.0f;
+	const float b = color_get_B(C) / 255.0f;
+	const float lum = r * 0.299f + g * 0.587f + b * 0.114f;
+	auto tint = [&](float ch, float colour) -> u32
+	{
+		float v = (ch + (lum - ch) * ps_hud_desat) * ps_hud_brightness * colour;
+		v = v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
+		return u32(v * 255.0f + 0.5f);
+	};
+	return color_rgba(tint(r, 0.94f), tint(g, 1.0f), tint(b, 0.86f), color_get_A(C));
+}
+
 void dxUIRender::PushPoint(float x, float y, float z, u32 C, float u, float v)
 {
+	if (g_hud_tint_active)
+		C = HudTintColor(C);
+
 	switch(m_PointType)
 	{
 	case pttLIT:

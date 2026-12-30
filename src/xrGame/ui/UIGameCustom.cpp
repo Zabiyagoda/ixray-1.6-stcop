@@ -164,7 +164,9 @@ void CUIGameCustom::Render()
 		bool renderHUD = noHUDonMaster ? (g_SingleGameDifficulty != egdMaster || (pActor && pActor->GetHelmet() && !fis_zero(pActor->GetHelmet()->m_fShowNearestEnemiesDistance))) : true;
 
 		if( GameIndicatorsShown() && psHUD_Flags.is(HUD_DRAW | HUD_DRAW_RT) && renderHUD )
+			g_hud_tint_active = true;
 			UIMainIngameWnd->Draw();
+			g_hud_tint_active = false;
 	}
 
 	if (psHUD_Flags.is(HUD_DRAW))

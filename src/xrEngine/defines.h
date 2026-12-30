@@ -23,4 +23,9 @@ enum {
 ENGINE_API extern	u32			psCurrentBPP		;
 ENGINE_API extern	Flags32		psGameFlags			;
 
+// In-game HUD look (see [hud] in configs/ixray_postprocess.ltx). The flag is set only while the HUD is drawn.
+ENGINE_API extern	bool		g_hud_tint_active;
+ENGINE_API extern	float		ps_hud_brightness;
+ENGINE_API extern	float		ps_hud_desat;
+
 #endif 

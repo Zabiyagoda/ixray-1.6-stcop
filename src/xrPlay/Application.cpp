@@ -248,11 +248,8 @@ void CApplication::ConfigureRenderer()
 	}
 	else
 	{
-		CCC_LoadCFG_custom* pTmp = new CCC_LoadCFG_custom("renderer ");
-		pTmp->Execute(Console->ConfigFile);
-		xr_delete(pTmp);
-		// � ����� ������ ���� �������� ������� CCC_R2
-		Console->Execute((std::string("renderer ") + Console->GetToken("renderer")).c_str());
+		// Options offer R1 only, so a renderer saved in the config is ignored.
+		Console->Execute("renderer renderer_r1");
 	}
 }
 

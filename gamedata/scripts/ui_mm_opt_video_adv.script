@@ -13,12 +13,13 @@ function mode_1(id)
 	return id == "renderer_r1"
 end
 
+-- R2 and R4 options are not offered: only R1 static lighting is available.
 function mode_2(id)
-	return id ~= "renderer_r1"
+	return false
 end
 
 function mode_4(id)
-	return id == "renderer_r4"
+	return false
 end
 
 function opt_video_adv:InitControls(x, y, xml, handler)
@@ -130,16 +131,14 @@ function opt_video_adv:InitControls(x, y, xml, handler)
 	-----------------------------------------------------------------------------
 	-----------------------------------------------------------------------------
 	
-	handler:lineFrame(self, all_modes, "st_lights_options")
+	handler:lineFrame(self, mode_2, "st_lights_options")
 
 	handler:addTrack(self, mode_2, "ui_mm_sun_quality", "r2_ls_squality", 0.1, false, "float", false, system_depends.sdNothing)
 	handler:addTrack(self, mode_2, "ui_mm_light_distance", "r2_slight_fade", 0.01, false, "float", false, system_depends.sdNothing)
-	handler:addCheck(self, all_modes, "ui_mm_npc_torch", "ai_use_torch_dynamic_lights", system_depends.sdNothing)
 	handler:addCheck(self, mode_2, "ui_mm_volumetric_light", "r2_volumetric_lights", system_depends.sdVidRestart)
 	handler:addCheck(self, mode_4, "ui_mm_flashlight_beam", "r4_flashlight_beam", system_depends.sdNothing)
 	handler:addTrack(self, mode_4, "ui_mm_flashlight_beam_brightness", "r4_flashlight_beam_brightness", 0.01, false, "float", true, system_depends.sdNothing, nil, 100)
 	handler:addCheck(self, mode_4, "ui_mm_r4_hud_shadows", "r4_hud_shadows", system_depends.sdVidRestart)
-	handler:addCheck(self, all_modes, "ui_mm_r_actor_shadow", "r_actor_shadow", system_depends.sdNothing)
 	
 	-----------------------------------------------------------------------------
 	-----------------------------------------------------------------------------

@@ -266,10 +266,12 @@ float		ps_r2_dof_kernel_size		= 5.0f;						//	7.0f
 
 // PS1 horror look (R1, see gamedata/shaders/r1/ps1_filter.ps.hlsl)
 float		ps_r2_ps1_strength			= 1.0f;		// blend amount of the pass, 0 disables it
-float		ps_r2_ps1_pixel				= 3.0f;		// pixel block size in screen pixels
+float		ps_r2_ps1_pixel				= 1.0f;		// pixel block size in screen pixels, 1 disables snapping
 float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quantisation
 float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
-float		ps_r2_ps1_grain				= 0.5f;		// animated film grain amount
+float		ps_r2_ps1_grain				= 0.0f;		// animated film grain amount, 0 disables it
+float		ps_r2_ps1_lowpoly_cell		= 40.0f;		// low poly facet size in screen pixels, 0 disables
+float		ps_r2_ps1_lowpoly_shade		= 0.12f;		// low poly facet brightness variation
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
 float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
@@ -305,6 +307,8 @@ void xrRender_load_postprocess_config()
 		ps_r2_ps1_colors	= ps1_read_float(ini, "colors",		ps_r2_ps1_colors,		0.f,	64.f);
 		ps_r2_ps1_dither	= ps1_read_float(ini, "dither",		ps_r2_ps1_dither,		0.f,	1.f);
 		ps_r2_ps1_grain		= ps1_read_float(ini, "grain",		ps_r2_ps1_grain,		0.f,	1.f);
+		ps_r2_ps1_lowpoly_cell	= ps1_read_float(ini, "lowpoly_cell", ps_r2_ps1_lowpoly_cell, 0.f, 256.f);
+		ps_r2_ps1_lowpoly_shade	= ps1_read_float(ini, "lowpoly_shade", ps_r2_ps1_lowpoly_shade, 0.f, 1.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
 		ps_r2_ps1_fog		= ps1_read_float(ini, "fog",		ps_r2_ps1_fog,			0.5f,	3.f);
@@ -953,6 +957,8 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_ps1_colors", &ps_r2_ps1_colors, 0.f, 64.f);
 	CMD4(CCC_Float, "r2_ps1_dither", &ps_r2_ps1_dither, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_grain", &ps_r2_ps1_grain, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_lowpoly_cell", &ps_r2_ps1_lowpoly_cell, 0.f, 256.f);
+	CMD4(CCC_Float, "r2_ps1_lowpoly_shade", &ps_r2_ps1_lowpoly_shade, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);

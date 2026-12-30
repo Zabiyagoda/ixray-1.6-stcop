@@ -151,6 +151,8 @@ extern ECORE_API float		ps_r2_ps1_pixel;
 extern ECORE_API float		ps_r2_ps1_colors;
 extern ECORE_API float		ps_r2_ps1_dither;
 extern ECORE_API float		ps_r2_ps1_grain;
+extern ECORE_API float		ps_r2_ps1_lowpoly_cell;
+extern ECORE_API float		ps_r2_ps1_lowpoly_shade;
 extern ECORE_API float		ps_r2_ps1_vignette;
 extern ECORE_API float		ps_r2_ps1_desat;
 extern ECORE_API float		ps_r2_ps1_fog;

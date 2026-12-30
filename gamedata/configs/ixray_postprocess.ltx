@@ -6,14 +6,18 @@
 [ps1]
 ; blend amount of the pass, 0 disables it
 strength = 1.0
-; pixel block size in screen pixels (1..8)
-pixel = 2.0
+; pixel block size in screen pixels (1..8). 1 disables block snapping
+pixel = 1.0
 ; colour levels per channel, 0 disables quantisation (0..64)
 colors = 0.0
 ; ordered dither amount (0..1), only used when colors > 0
 dither = 0.6
-; animated film grain amount (0..1)
-grain = 0.5
+; animated film grain amount (0..1), 0 disables it
+grain = 0.0
+; low poly facet size in screen pixels (2..256), 0 disables the facets
+lowpoly_cell = 40.0
+; facet brightness variation (0..1)
+lowpoly_shade = 0.12
 ; corner darkening amount (0..1)
 vignette = 0.35
 ; desaturation amount (0..1)

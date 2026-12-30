@@ -36,4 +36,8 @@ function opt_video:InitControls(x, y, xml, handler)
 	self.btn_advanced = xml:Init3tButton("main_dialog:btn_template", self)
 	self.btn_advanced:SetTextST("ui_mm_advanced")
 	handler:Register(self.btn_advanced, "btn_advanced_graphic")
+	self.btn_ps1 = xml:Init3tButton("main_dialog:btn_template", self)
+	self.btn_ps1:SetTextST("ui_mm_ps1_graphic")
+	self.btn_ps1:SetWndPos(vector2():set(218, 322))
+	handler:Register(self.btn_ps1, "btn_ps1_graphic")
 end

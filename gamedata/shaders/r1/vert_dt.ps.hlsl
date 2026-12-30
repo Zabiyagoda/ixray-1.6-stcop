@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "lowpoly.hlsli"
 #ifdef R1_TREE_FOG
 #include "sky_fog.hlsli"
 #endif
@@ -20,6 +21,7 @@ struct v2p
 float4 main(v2p I) : COLOR
 {
     float4 t_base = CorrectDXT1Alpha(tex2D(s_base, I.tc0));
+    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.fog);
     float4 t_dt = tex2D(s_detail, I.tc1);
 
     float3 detail = t_dt * I.c0.a + I.c1.a;

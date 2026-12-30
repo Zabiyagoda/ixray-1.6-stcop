@@ -10,7 +10,6 @@ struct vf
     float4 tc1 : TEXCOORD1; // projected lmap
     float3 c0 : COLOR0; // sun-color
     float4 c1 : COLOR1; // lq-color + factor
-    float lp_dist : TEXCOORD2; // distance to the camera, for the low poly look
     float fog : FOG;
 };
 
@@ -29,7 +28,6 @@ vf _main(v_model v)
     o.c0 = calc_sun(norm_w); // sun
     o.c1 = float4(calc_model_lq_lighting(norm_w), m_plmap_clamp[0].w);
     o.fog = calc_fogging(pos_w4); // fog, input in world coords
-    o.lp_dist = distance(pos_w, eye_position);
 
 #ifdef SKIN_COLOR
     o.c1.rgb *= v.rgb_tint;

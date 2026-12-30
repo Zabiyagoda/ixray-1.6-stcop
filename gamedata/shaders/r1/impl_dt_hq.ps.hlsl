@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "lowpoly.hlsli"
 
 struct v2p
 {
@@ -21,6 +22,7 @@ uniform sampler2D s_mask;
 float4 main(v2p I) : COLOR
 {
     float4 t_base = tex2D(s_base, I.tc0);
+    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.fog);
     float4 t_mask = tex2D(s_mask, I.tc0);
 
     t_mask = t_mask / dot(t_mask, 1.0);

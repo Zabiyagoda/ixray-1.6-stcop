@@ -317,7 +317,7 @@ static cl_lowpoly_params	binder_lowpoly_params;
 class cl_lowpoly_levels : public RHIShaderConstant::Setup {
 	virtual void setup(RHIShaderConstant* C)
 	{
-		RCache.set_c(C, ps_r2_lowpoly_near_strength, ps_r2_lowpoly_far_strength, ps_r2_lowpoly_world_scale, ps_r2_lowpoly_object_scale);
+		RCache.set_c(C, ps_r2_lowpoly_near_strength, ps_r2_lowpoly_far_strength, ps_r2_lowpoly_scale, 0.f);
 	}
 };
 static cl_lowpoly_levels	binder_lowpoly_levels;
@@ -564,7 +564,15 @@ class cl_sky_color : public RHIShaderConstant::Setup {
 			result.set(desc.sky_color.x * ps_r2_sun_lumscale_sky, 
 				desc.sky_color.y * ps_r2_sun_lumscale_sky, desc.sky_color.z * ps_r2_sun_lumscale_sky, desc.sky_rotation);
 #else
-			result.set(desc.sky_color.x, desc.sky_color.y, desc.sky_color.z, desc.sky_rotation);
+			// R1 sky: brightness and desaturation from [sky] in ixray_postprocess.ltx (r2_sky_*)
+			const float sky_lum = desc.sky_color.x * 0.299f + desc.sky_color.y * 0.587f + desc.sky_color.z * 0.114f;
+			const float sky_desat = ps_r2_sky_desat;
+			const float sky_bright = ps_r2_sky_brightness;
+			result.set(
+				(desc.sky_color.x + (sky_lum - desc.sky_color.x) * sky_desat) * sky_bright,
+				(desc.sky_color.y + (sky_lum - desc.sky_color.y) * sky_desat) * sky_bright,
+				(desc.sky_color.z + (sky_lum - desc.sky_color.z) * sky_desat) * sky_bright,
+				desc.sky_rotation);
 #endif
 		}
 		RCache.set_c(C, result);

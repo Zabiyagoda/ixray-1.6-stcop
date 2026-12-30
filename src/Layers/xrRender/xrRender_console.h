@@ -157,12 +157,13 @@ extern ECORE_API float		ps_r2_lowpoly_far;
 extern ECORE_API float		ps_r2_lowpoly_near_strength;
 extern ECORE_API float		ps_r2_lowpoly_far_strength;
 extern ECORE_API float		ps_r2_lowpoly_shade;
-extern ECORE_API float		ps_r2_lowpoly_world_scale;
-extern ECORE_API float		ps_r2_lowpoly_object_scale;
+extern ECORE_API float		ps_r2_lowpoly_scale;
 extern ECORE_API float		ps_r2_ps1_vignette;
 extern ECORE_API float		ps_r2_ps1_desat;
 extern ECORE_API float		ps_r2_ps1_fog;
 extern ECORE_API float		ps_r2_ps1_fog_max_distance;
+extern ECORE_API float		ps_r2_sky_brightness;
+extern ECORE_API float		ps_r2_sky_desat;
 extern void						xrRender_load_postprocess_config();
 extern ECORE_API float		ps_r2_bloom_desaturation;				// bloom desaturation (0.1f)
 extern ECORE_API float		ps_r2_bloom_tint_amount;				// bloom tint amount (0.1f)

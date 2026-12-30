@@ -271,19 +271,20 @@ float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quan
 float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
 float		ps_r2_ps1_grain				= 0.0f;		// animated film grain amount, 0 disables it
 
-// Low poly look for environment textures (R1, see gamedata/shaders/r1/lowpoly.hlsli), section [lowpoly]
+// Low poly look for all R1 textures (see gamedata/shaders/r1/lowpoly.hlsli), section [lowpoly]
 float		ps_r2_lowpoly_uv_cell			= 0.2f;		// facet size in texture UV units, 0 disables
 float		ps_r2_lowpoly_near				= 8.f;		// distance where the effect starts (m)
 float		ps_r2_lowpoly_far				= 40.f;		// distance of full strength (m)
 float		ps_r2_lowpoly_near_strength		= 0.15f;	// strength close to the camera
 float		ps_r2_lowpoly_far_strength		= 1.0f;		// strength far away
 float		ps_r2_lowpoly_shade				= 0.15f;	// facet brightness variation
-float		ps_r2_lowpoly_world_scale		= 0.0f;		// multiplier for environment textures (landscape, buildings), 0 disables
-float		ps_r2_lowpoly_object_scale		= 2.0f;		// multiplier for models (characters, items, props)
+float		ps_r2_lowpoly_scale				= 1.0f;		// overall strength multiplier for all R1 textures, 0 disables
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
 float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
 float		ps_r2_ps1_fog_max_distance	= 45.f;		// fog is always at least this dense (metres)
+float		ps_r2_sky_brightness			= 0.5f;		// R1 sky brightness, 1 keeps the weather colour
+float		ps_r2_sky_desat				= 0.4f;		// R1 sky desaturation, 0 keeps the colour, 1 is grey
 
 // Data-driven PS1 look. The values are read once from configs/ixray_postprocess.ltx, section [ps1].
 // A mod replaces that file through an add-on, so the original game files are not touched.
@@ -326,12 +327,13 @@ void xrRender_load_postprocess_config()
 		ps_r2_lowpoly_near_strength	= pp_read_float(ini, "lowpoly", "near_strength", ps_r2_lowpoly_near_strength, 0.f, 1.f);
 		ps_r2_lowpoly_far_strength	= pp_read_float(ini, "lowpoly", "far_strength", ps_r2_lowpoly_far_strength, 0.f, 1.f);
 		ps_r2_lowpoly_shade			= pp_read_float(ini, "lowpoly", "shade",		ps_r2_lowpoly_shade,		0.f,	1.f);
-		ps_r2_lowpoly_world_scale	= pp_read_float(ini, "lowpoly", "world_scale", ps_r2_lowpoly_world_scale, 0.f, 4.f);
-		ps_r2_lowpoly_object_scale	= pp_read_float(ini, "lowpoly", "object_scale", ps_r2_lowpoly_object_scale, 0.f, 4.f);
+		ps_r2_lowpoly_scale			= pp_read_float(ini, "lowpoly", "scale", ps_r2_lowpoly_scale, 0.f, 4.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
 		ps_r2_ps1_fog		= ps1_read_float(ini, "fog",		ps_r2_ps1_fog,			0.5f,	3.f);
 		ps_r2_ps1_fog_max_distance = ps1_read_float(ini, "fog_max_distance", ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
+		ps_r2_sky_brightness = pp_read_float(ini, "sky", "brightness", ps_r2_sky_brightness, 0.f, 1.f);
+		ps_r2_sky_desat = pp_read_float(ini, "sky", "desat", ps_r2_sky_desat, 0.f, 1.f);
 	}
 	FS.r_close(R);
 }
@@ -982,12 +984,13 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_lowpoly_near_strength", &ps_r2_lowpoly_near_strength, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_lowpoly_far_strength", &ps_r2_lowpoly_far_strength, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_lowpoly_shade", &ps_r2_lowpoly_shade, 0.f, 1.f);
-	CMD4(CCC_Float, "r2_lowpoly_world_scale", &ps_r2_lowpoly_world_scale, 0.f, 4.f);
-	CMD4(CCC_Float, "r2_lowpoly_object_scale", &ps_r2_lowpoly_object_scale, 0.f, 4.f);
+	CMD4(CCC_Float, "r2_lowpoly_scale", &ps_r2_lowpoly_scale, 0.f, 4.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);
 	CMD4(CCC_Float, "r2_ps1_fog_max_distance", &ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
+	CMD4(CCC_Float, "r2_sky_brightness", &ps_r2_sky_brightness, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_sky_desat", &ps_r2_sky_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r4_vslr_distance", &ps_r4_vslr_distance, 0.4f, 1.f);
 
 	// IX-Ray

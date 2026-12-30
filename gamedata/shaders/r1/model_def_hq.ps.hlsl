@@ -8,7 +8,6 @@ struct v2p
     float4 tc1 : TEXCOORD1; // lmap
     float3 c0 : COLOR0; // sun
     float4 c1 : COLOR1; // lq-color + factor
-    float lp_dist : TEXCOORD2; // distance to the camera
     float fog : FOG;
 };
 
@@ -16,7 +15,7 @@ struct v2p
 float4 main(v2p I) : COLOR
 {
     float4 t_base = CorrectDXT1Alpha(tex2D(s_base, I.tc0));
-    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.lp_dist, lowpoly_levels.w);
+    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.fog);
     float4 t_lmap = tex2Dproj(s_lmap, I.tc1);
 
     // lighting

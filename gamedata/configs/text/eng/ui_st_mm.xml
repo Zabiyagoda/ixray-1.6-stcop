@@ -933,4 +933,49 @@
 	<string id="ui_mm_confirm_changes">
 		<text>Apply changes? All changes will be reverted in</text>
 	</string>
+	<string id="ui_mm_ps1_graphic">
+		<text>PS1 style</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly">
+		<text>Low poly</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_scale">
+		<text>Strength</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_uv_cell">
+		<text>Facet size</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_near">
+		<text>Start distance, m</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_far">
+		<text>Full strength distance, m</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_near_strength">
+		<text>Strength near</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_far_strength">
+		<text>Strength far</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_shade">
+		<text>Facet brightness variation</text>
+	</string>
+	<string id="ui_mm_ps1_fog">
+		<text>Fog</text>
+	</string>
+	<string id="ui_mm_ps1_fog_density">
+		<text>Fog density</text>
+	</string>
+	<string id="ui_mm_ps1_fog_max">
+		<text>Fog max distance, m</text>
+	</string>
+	<string id="ui_mm_ps1_sky">
+		<text>Sky</text>
+	</string>
+	<string id="ui_mm_ps1_sky_brightness">
+		<text>Sky brightness</text>
+	</string>
+	<string id="ui_mm_ps1_sky_desat">
+		<text>Sky desaturation</text>
+	</string>
 </string_table>

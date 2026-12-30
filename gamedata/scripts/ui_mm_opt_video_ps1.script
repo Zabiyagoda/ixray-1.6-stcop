@@ -1,0 +1,39 @@
+class "opt_video_ps1" (CUIWindow)
+
+function opt_video_ps1:__init() super()
+end
+
+function opt_video_ps1:__finalize()
+end
+
+-- PS1 style page of the graphics options: low poly, fog and sky.
+-- Every control writes straight to its console variable, so the change is visible at once.
+function opt_video_ps1:InitControls(x, y, xml, handler)
+	self:SetWndPos(vector2():set(x,y))
+	self:SetWndSize(vector2():set(738,416))
+	self:SetAutoDelete(true)
+
+	self.focusList = {}
+	self.scroll_v = xml:InitScrollView("main_dialog:scroll_v", self)
+
+	self.btn_back = xml:Init3tButton("main_dialog:btn_template", self)
+	self.btn_back:SetTextST("ui_mm_simply")
+	handler:Register(self.btn_back, "btn_ps1_back")
+
+	handler:lineFrame(self, nil, "ui_mm_ps1_lowpoly")
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_scale", "r2_lowpoly_scale", 0.05, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_uv_cell", "r2_lowpoly_uv_cell", 0.01, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_near", "r2_lowpoly_near", 1, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_far", "r2_lowpoly_far", 1, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_near_strength", "r2_lowpoly_near_strength", 0.01, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_far_strength", "r2_lowpoly_far_strength", 0.01, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_lowpoly_shade", "r2_lowpoly_shade", 0.01, false, "float", true, system_depends.sdNothing)
+
+	handler:lineFrame(self, nil, "ui_mm_ps1_fog")
+	handler:addTrack(self, true, "ui_mm_ps1_fog_density", "r2_ps1_fog", 0.05, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_fog_max", "r2_ps1_fog_max_distance", 5, false, "float", true, system_depends.sdNothing)
+
+	handler:lineFrame(self, nil, "ui_mm_ps1_sky")
+	handler:addTrack(self, true, "ui_mm_ps1_sky_brightness", "r2_sky_brightness", 0.01, false, "float", true, system_depends.sdNothing)
+	handler:addTrack(self, true, "ui_mm_ps1_sky_desat", "r2_sky_desat", 0.01, false, "float", true, system_depends.sdNothing)
+end

@@ -933,4 +933,49 @@
 	<string id="ui_mm_confirm_changes">
 		<text>Применить сделанные изменения? Все изменения будут отменены через</text>
 	</string>
+	<string id="ui_mm_ps1_graphic">
+		<text>Стиль PS1</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly">
+		<text>Лоу поли</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_scale">
+		<text>Сила эффекта</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_uv_cell">
+		<text>Размер граней</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_near">
+		<text>Начало эффекта, м</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_far">
+		<text>Полная сила с расстояния, м</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_near_strength">
+		<text>Сила вблизи</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_far_strength">
+		<text>Сила вдали</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_shade">
+		<text>Разброс яркости граней</text>
+	</string>
+	<string id="ui_mm_ps1_fog">
+		<text>Туман</text>
+	</string>
+	<string id="ui_mm_ps1_fog_density">
+		<text>Плотность тумана</text>
+	</string>
+	<string id="ui_mm_ps1_fog_max">
+		<text>Макс. дальность тумана, м</text>
+	</string>
+	<string id="ui_mm_ps1_sky">
+		<text>Небо</text>
+	</string>
+	<string id="ui_mm_ps1_sky_brightness">
+		<text>Яркость неба</text>
+	</string>
+	<string id="ui_mm_ps1_sky_desat">
+		<text>Обесцвечивание неба</text>
+	</string>
 </string_table>

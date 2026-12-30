@@ -25,7 +25,7 @@ fog = 1.6
 fog_max_distance = 45.0
 
 [lowpoly]
-; Low poly look for R1 textures: environment (world_scale) and models (object_scale). Not the screen.
+; Low poly look for all R1 textures: environment, trees, props, characters and items. Not the screen.
 ; Each texture is split into flat facets, see gamedata/shaders/r1/lowpoly.hlsli
 ; facet size in texture UV units (0.05..4), 0 disables the effect
 uv_cell = 0.2
@@ -39,7 +39,11 @@ near_strength = 0.15
 far_strength = 1.0
 ; facet brightness variation (0..1)
 shade = 0.15
-; strength multiplier for environment textures: landscape and buildings (0..4), 0 disables them
-world_scale = 0.0
-; strength multiplier for models: characters, items, props (0..4). Multiplies the near and far strength
-object_scale = 2.0
+; overall strength multiplier for every R1 texture (0..4), 0 disables the effect
+scale = 1.0
+
+[sky]
+; R1 sky brightness (0..1), 1 keeps the weather colour
+brightness = 0.5
+; R1 sky desaturation (0..1), 0 keeps the colour, 1 is grey. Gives the dark overcast look
+desat = 0.4

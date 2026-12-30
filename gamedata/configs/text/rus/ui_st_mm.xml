@@ -942,8 +942,8 @@
 	<string id="ui_mm_ps1_lowpoly_scale">
 		<text>Сила эффекта</text>
 	</string>
-	<string id="ui_mm_ps1_lowpoly_uv_cell">
-		<text>Размер граней</text>
+	<string id="ui_mm_ps1_lowpoly_colors">
+		<text>Уровни цвета на канал (31 = 5 бит)</text>
 	</string>
 	<string id="ui_mm_ps1_lowpoly_near">
 		<text>Начало эффекта, м</text>
@@ -957,8 +957,11 @@
 	<string id="ui_mm_ps1_lowpoly_far_strength">
 		<text>Сила вдали</text>
 	</string>
-	<string id="ui_mm_ps1_lowpoly_shade">
-		<text>Разброс яркости граней</text>
+	<string id="ui_mm_ps1_lowpoly_dither">
+		<text>Дизеринг</text>
+	</string>
+	<string id="ui_mm_ps1_lowpoly_snap">
+		<text>Привязка вершин вдали, м</text>
 	</string>
 	<string id="ui_mm_ps1_fog">
 		<text>Туман</text>

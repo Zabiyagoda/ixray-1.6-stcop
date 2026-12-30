@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "lowpoly.hlsli"
 
 struct vf
 {
@@ -16,7 +17,7 @@ vf main(v_lmap v)
     vf o;
 
     float3 N = unpack_normal(v.N);
-    o.hpos = mul(m_VP, v.P); // xform, input in world coords
+    o.hpos = mul(m_VP, PsxSnapWorld(v.P)); // xform, input in world coords
     o.tc0 = unpack_tc_base(v.uv0, v.T.w, v.B.w); // copy tc
     //	o.tc0		= unpack_tc_base	(v.tc0);			// copy tc
     o.tc1 = unpack_tc_lmap(v.uv1); // copy tc

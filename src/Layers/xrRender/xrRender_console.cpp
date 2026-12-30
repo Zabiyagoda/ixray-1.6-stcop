@@ -272,12 +272,13 @@ float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
 float		ps_r2_ps1_grain				= 0.0f;		// animated film grain amount, 0 disables it
 
 // Low poly look for all R1 textures (see gamedata/shaders/r1/lowpoly.hlsli), section [lowpoly]
-float		ps_r2_lowpoly_uv_cell			= 0.2f;		// facet size in texture UV units, 0 disables
+float		ps_r2_lowpoly_colors				= 31.f;		// colour levels per channel (31 = 5 bit), 0 disables
 float		ps_r2_lowpoly_near				= 8.f;		// distance where the effect starts (m)
 float		ps_r2_lowpoly_far				= 40.f;		// distance of full strength (m)
 float		ps_r2_lowpoly_near_strength		= 0.15f;	// strength close to the camera
 float		ps_r2_lowpoly_far_strength		= 1.0f;		// strength far away
-float		ps_r2_lowpoly_shade				= 0.05f;	// facet brightness variation
+float		ps_r2_lowpoly_dither				= 1.0f;		// dither amount of the colour levels (0..1)
+float		ps_r2_lowpoly_snap				= 0.06f;	// vertex snap cell at full strength distance (m), 0 disables
 float		ps_r2_lowpoly_scale				= 1.0f;		// overall strength multiplier for all R1 textures, 0 disables
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
@@ -321,12 +322,13 @@ void xrRender_load_postprocess_config()
 		ps_r2_ps1_colors	= ps1_read_float(ini, "colors",		ps_r2_ps1_colors,		0.f,	64.f);
 		ps_r2_ps1_dither	= ps1_read_float(ini, "dither",		ps_r2_ps1_dither,		0.f,	1.f);
 		ps_r2_ps1_grain		= ps1_read_float(ini, "grain",		ps_r2_ps1_grain,		0.f,	1.f);
-		ps_r2_lowpoly_uv_cell		= pp_read_float(ini, "lowpoly", "uv_cell",		ps_r2_lowpoly_uv_cell,		0.f,	4.f);
+		ps_r2_lowpoly_colors		= pp_read_float(ini, "lowpoly", "colors", ps_r2_lowpoly_colors, 0.f, 64.f);
 		ps_r2_lowpoly_near			= pp_read_float(ini, "lowpoly", "near",		ps_r2_lowpoly_near,			0.f,	1000.f);
 		ps_r2_lowpoly_far			= pp_read_float(ini, "lowpoly", "far",		ps_r2_lowpoly_far,			0.f,	1000.f);
 		ps_r2_lowpoly_near_strength	= pp_read_float(ini, "lowpoly", "near_strength", ps_r2_lowpoly_near_strength, 0.f, 1.f);
 		ps_r2_lowpoly_far_strength	= pp_read_float(ini, "lowpoly", "far_strength", ps_r2_lowpoly_far_strength, 0.f, 1.f);
-		ps_r2_lowpoly_shade			= pp_read_float(ini, "lowpoly", "shade",		ps_r2_lowpoly_shade,		0.f,	1.f);
+		ps_r2_lowpoly_dither			= pp_read_float(ini, "lowpoly", "dither", ps_r2_lowpoly_dither, 0.f, 1.f);
+		ps_r2_lowpoly_snap			= pp_read_float(ini, "lowpoly", "snap", ps_r2_lowpoly_snap, 0.f, 0.5f);
 		ps_r2_lowpoly_scale			= pp_read_float(ini, "lowpoly", "scale", ps_r2_lowpoly_scale, 0.f, 4.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
@@ -980,12 +982,13 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_ps1_colors", &ps_r2_ps1_colors, 0.f, 64.f);
 	CMD4(CCC_Float, "r2_ps1_dither", &ps_r2_ps1_dither, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_grain", &ps_r2_ps1_grain, 0.f, 1.f);
-	CMD4(CCC_Float, "r2_lowpoly_uv_cell", &ps_r2_lowpoly_uv_cell, 0.f, 4.f);
+	CMD4(CCC_Float, "r2_lowpoly_colors", &ps_r2_lowpoly_colors, 0.f, 64.f);
 	CMD4(CCC_Float, "r2_lowpoly_near", &ps_r2_lowpoly_near, 0.f, 1000.f);
 	CMD4(CCC_Float, "r2_lowpoly_far", &ps_r2_lowpoly_far, 0.f, 1000.f);
 	CMD4(CCC_Float, "r2_lowpoly_near_strength", &ps_r2_lowpoly_near_strength, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_lowpoly_far_strength", &ps_r2_lowpoly_far_strength, 0.f, 1.f);
-	CMD4(CCC_Float, "r2_lowpoly_shade", &ps_r2_lowpoly_shade, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_dither", &ps_r2_lowpoly_dither, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_snap", &ps_r2_lowpoly_snap, 0.f, 0.5f);
 	CMD4(CCC_Float, "r2_lowpoly_scale", &ps_r2_lowpoly_scale, 0.f, 4.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);

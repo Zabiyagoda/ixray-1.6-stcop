@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "lowpoly.hlsli"
 
 struct vf
 {
@@ -13,7 +14,7 @@ vf main(v_lmap v)
 {
     vf o;
 
-    o.hpos = mul(m_VP, v.P); // xform, input in world coords
+    o.hpos = mul(m_VP, PsxSnapWorld(v.P)); // xform, input in world coords
     o.tc0 = unpack_tc_lmap(v.uv1); // copy tc
     o.tc1 = o.tc0;
     o.c0 = v_hemi(unpack_normal(v.N)); // just hemisphere + ambient

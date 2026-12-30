@@ -25,20 +25,22 @@ fog = 1.6
 fog_max_distance = 45.0
 
 [lowpoly]
-; Low poly look for all R1 textures: environment, trees, props, characters and items. Not the screen.
-; Each texture is split into flat facets, see gamedata/shaders/r1/lowpoly.hlsli
-; facet size in texture UV units (0.05..4), 0 disables the effect
-uv_cell = 0.2
+; PS1 look for all R1 textures and world geometry, after the PSX-Core shader. Not the screen.
+; See gamedata/shaders/r1/lowpoly.hlsli
+; colour levels per channel, 31 = 5 bit like the PlayStation (8..64), 0 disables the colour part
+colors = 31.0
+; dither amount for the colour levels (0..1). Unbiased, so the brightness of the texture stays the same
+dither = 1.0
 ; distance from the camera where the effect starts (metres)
 near = 8.0
 ; distance from the camera of full strength (metres)
 far = 40.0
-; strength close to the camera (0..1), kept low so near objects stay readable
+; strength of the colour part close to the camera (0..1), kept low so near objects stay readable
 near_strength = 0.15
-; strength far away (0..1)
+; strength of the colour part far away (0..1)
 far_strength = 1.0
-; facet brightness variation (0..1)
-shade = 0.05
+; vertex snap cell at full strength distance (metres, 0..0.5). Close to the camera the geometry does not snap
+snap = 0.06
 ; overall strength multiplier for every R1 texture (0..4), 0 disables the effect
 scale = 1.0
 

@@ -270,8 +270,14 @@ float		ps_r2_ps1_pixel				= 1.0f;		// pixel block size in screen pixels, 1 disab
 float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quantisation
 float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
 float		ps_r2_ps1_grain				= 0.0f;		// animated film grain amount, 0 disables it
-float		ps_r2_ps1_lowpoly_cell		= 40.0f;		// low poly facet size in screen pixels, 0 disables
-float		ps_r2_ps1_lowpoly_shade		= 0.12f;		// low poly facet brightness variation
+
+// Low poly look for environment textures (R1, see gamedata/shaders/r1/lowpoly.hlsli), section [lowpoly]
+float		ps_r2_lowpoly_uv_cell			= 0.2f;		// facet size in texture UV units, 0 disables
+float		ps_r2_lowpoly_near				= 8.f;		// distance where the effect starts (m)
+float		ps_r2_lowpoly_far				= 40.f;		// distance of full strength (m)
+float		ps_r2_lowpoly_near_strength		= 0.15f;	// strength close to the camera
+float		ps_r2_lowpoly_far_strength		= 1.0f;		// strength far away
+float		ps_r2_lowpoly_shade				= 0.15f;	// facet brightness variation
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
 float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
@@ -280,11 +286,16 @@ float		ps_r2_ps1_fog_max_distance	= 45.f;		// fog is always at least this dense 
 // Data-driven PS1 look. The values are read once from configs/ixray_postprocess.ltx, section [ps1].
 // A mod replaces that file through an add-on, so the original game files are not touched.
 // Missing keys keep the defaults above. Console variables can still change them at runtime.
+static float pp_read_float(const CInifile& ini, const char* section, const char* key, float current, float lo, float hi)
+{
+	if (!ini.line_exist(section, key))
+		return current;
+	return std::min(std::max(ini.r_float(section, key), lo), hi);
+}
+
 static float ps1_read_float(const CInifile& ini, const char* key, float current, float lo, float hi)
 {
-	if (!ini.line_exist("ps1", key))
-		return current;
-	return std::min(std::max(ini.r_float("ps1", key), lo), hi);
+	return pp_read_float(ini, "ps1", key, current, lo, hi);
 }
 
 void xrRender_load_postprocess_config()
@@ -307,8 +318,12 @@ void xrRender_load_postprocess_config()
 		ps_r2_ps1_colors	= ps1_read_float(ini, "colors",		ps_r2_ps1_colors,		0.f,	64.f);
 		ps_r2_ps1_dither	= ps1_read_float(ini, "dither",		ps_r2_ps1_dither,		0.f,	1.f);
 		ps_r2_ps1_grain		= ps1_read_float(ini, "grain",		ps_r2_ps1_grain,		0.f,	1.f);
-		ps_r2_ps1_lowpoly_cell	= ps1_read_float(ini, "lowpoly_cell", ps_r2_ps1_lowpoly_cell, 0.f, 256.f);
-		ps_r2_ps1_lowpoly_shade	= ps1_read_float(ini, "lowpoly_shade", ps_r2_ps1_lowpoly_shade, 0.f, 1.f);
+		ps_r2_lowpoly_uv_cell		= pp_read_float(ini, "lowpoly", "uv_cell",		ps_r2_lowpoly_uv_cell,		0.f,	4.f);
+		ps_r2_lowpoly_near			= pp_read_float(ini, "lowpoly", "near",		ps_r2_lowpoly_near,			0.f,	1000.f);
+		ps_r2_lowpoly_far			= pp_read_float(ini, "lowpoly", "far",		ps_r2_lowpoly_far,			0.f,	1000.f);
+		ps_r2_lowpoly_near_strength	= pp_read_float(ini, "lowpoly", "near_strength", ps_r2_lowpoly_near_strength, 0.f, 1.f);
+		ps_r2_lowpoly_far_strength	= pp_read_float(ini, "lowpoly", "far_strength", ps_r2_lowpoly_far_strength, 0.f, 1.f);
+		ps_r2_lowpoly_shade			= pp_read_float(ini, "lowpoly", "shade",		ps_r2_lowpoly_shade,		0.f,	1.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
 		ps_r2_ps1_fog		= ps1_read_float(ini, "fog",		ps_r2_ps1_fog,			0.5f,	3.f);
@@ -957,8 +972,12 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_ps1_colors", &ps_r2_ps1_colors, 0.f, 64.f);
 	CMD4(CCC_Float, "r2_ps1_dither", &ps_r2_ps1_dither, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_grain", &ps_r2_ps1_grain, 0.f, 1.f);
-	CMD4(CCC_Float, "r2_ps1_lowpoly_cell", &ps_r2_ps1_lowpoly_cell, 0.f, 256.f);
-	CMD4(CCC_Float, "r2_ps1_lowpoly_shade", &ps_r2_ps1_lowpoly_shade, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_uv_cell", &ps_r2_lowpoly_uv_cell, 0.f, 4.f);
+	CMD4(CCC_Float, "r2_lowpoly_near", &ps_r2_lowpoly_near, 0.f, 1000.f);
+	CMD4(CCC_Float, "r2_lowpoly_far", &ps_r2_lowpoly_far, 0.f, 1000.f);
+	CMD4(CCC_Float, "r2_lowpoly_near_strength", &ps_r2_lowpoly_near_strength, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_far_strength", &ps_r2_lowpoly_far_strength, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_shade", &ps_r2_lowpoly_shade, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);

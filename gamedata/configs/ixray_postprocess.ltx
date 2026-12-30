@@ -14,10 +14,6 @@ colors = 0.0
 dither = 0.6
 ; animated film grain amount (0..1), 0 disables it
 grain = 0.0
-; low poly facet size in screen pixels (2..256), 0 disables the facets
-lowpoly_cell = 40.0
-; facet brightness variation (0..1)
-lowpoly_shade = 0.12
 ; corner darkening amount (0..1)
 vignette = 0.35
 ; desaturation amount (0..1)
@@ -27,3 +23,19 @@ fog = 1.6
 ; maximum fog distance in metres. The fog is always at least this dense, whatever the weather.
 ; Lower values give a thicker, Silent Hill style fog (5..2000)
 fog_max_distance = 45.0
+
+[lowpoly]
+; Low poly look for environment textures only (not the screen, not characters or items).
+; Each texture is split into flat facets, see gamedata/shaders/r1/lowpoly.hlsli
+; facet size in texture UV units (0.05..4), 0 disables the effect
+uv_cell = 0.2
+; distance from the camera where the effect starts (metres)
+near = 8.0
+; distance from the camera of full strength (metres)
+far = 40.0
+; strength close to the camera (0..1), kept low so near objects stay readable
+near_strength = 0.15
+; strength far away (0..1)
+far_strength = 1.0
+; facet brightness variation (0..1)
+shade = 0.15

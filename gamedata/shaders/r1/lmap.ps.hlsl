@@ -1,4 +1,5 @@
 #include "common.hlsli"
+#include "lowpoly.hlsli"
 #include "shared\dxt1.hlsli"
 
 struct v2p
@@ -6,6 +7,7 @@ struct v2p
     float2 tc0 : TEXCOORD0; // base
     float2 tc1 : TEXCOORD1; // lmap
     float2 tc2 : TEXCOORD2; // lmap-hemi
+    float lp_dist : TEXCOORD3; // distance to the camera
     float3 c0 : COLOR0; // hemi
     float3 c1 : COLOR1; // sun
     float fog : FOG;
@@ -15,6 +17,7 @@ struct v2p
 float4 main(v2p I) : COLOR
 {
     float4 t_base = CorrectDXT1Alpha(tex2D(s_base, I.tc0));
+    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.lp_dist);
     float4 t_lmap = tex2D(s_lmap, I.tc1);
 
     // lighting

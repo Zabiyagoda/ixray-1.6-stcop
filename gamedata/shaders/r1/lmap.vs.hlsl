@@ -6,6 +6,7 @@ struct vf
     float2 tc0 : TEXCOORD0;
     float2 tc1 : TEXCOORD1;
     float2 tch : TEXCOORD2;
+    float lp_dist : TEXCOORD3; // distance to the camera, for the low poly look
     float3 c0 : COLOR0; // c0=hemi+v-lights, 	c0.a = dt*
     float3 c1 : COLOR1; // c1=sun, 		c1.a = dt+
     float fog : FOG;
@@ -24,6 +25,7 @@ vf main(v_lmap v)
     o.c0 = v_hemi(N); // just hemisphere
     o.c1 = v_sun(N); // sun
     o.fog = calc_fogging(v.P); // fog, input in world coords
+    o.lp_dist = distance(v.P.xyz, eye_position);
 
     return o;
 }

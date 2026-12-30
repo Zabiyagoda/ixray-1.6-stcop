@@ -305,6 +305,25 @@ class cl_fog_params	: public RHIShaderConstant::Setup {
 };	static cl_fog_params	binder_fog_params;
 
 #if RENDER == R_R1 && !defined(_EDITOR)
+// Low poly look for environment textures (see gamedata/shaders/r1/lowpoly.hlsli)
+class cl_lowpoly_params : public RHIShaderConstant::Setup {
+	virtual void setup(RHIShaderConstant* C)
+	{
+		RCache.set_c(C, ps_r2_lowpoly_uv_cell, ps_r2_lowpoly_near, ps_r2_lowpoly_far, ps_r2_lowpoly_shade);
+	}
+};
+static cl_lowpoly_params	binder_lowpoly_params;
+
+class cl_lowpoly_levels : public RHIShaderConstant::Setup {
+	virtual void setup(RHIShaderConstant* C)
+	{
+		RCache.set_c(C, ps_r2_lowpoly_near_strength, ps_r2_lowpoly_far_strength, 0.f, 0.f);
+	}
+};
+static cl_lowpoly_levels	binder_lowpoly_levels;
+#endif
+
+#if RENDER == R_R1 && !defined(_EDITOR)
 class TreeFogBinding final : public RHIShaderConstant::Setup
 {
 public:
@@ -896,6 +915,10 @@ void	CBlender_Compile::SetMapping()
 	r_Constant("fog_plane", &binder_fog_plane);
 	r_Constant("fog_params", &binder_fog_params);
 	r_Constant("fog_color", &binder_fog_color);
+#if RENDER == R_R1 && !defined(_EDITOR)
+	r_Constant("lowpoly_params", &binder_lowpoly_params);
+	r_Constant("lowpoly_levels", &binder_lowpoly_levels);
+#endif
 #if RENDER == R_R1 && !defined(_EDITOR)
 	r_Constant("tree_fog_params", &g_TreeFogBinding);
 #endif

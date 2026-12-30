@@ -17,7 +17,7 @@ struct v2p
 float4 main(v2p I) : COLOR
 {
     float4 t_base = CorrectDXT1Alpha(tex2D(s_base, I.tc0));
-    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.lp_dist);
+    t_base.rgb = LowPolyBase(t_base.rgb, I.tc0, I.lp_dist, lowpoly_levels.z);
     float4 t_lmap = tex2D(s_lmap, I.tc1);
 
     // lighting

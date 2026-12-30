@@ -278,6 +278,8 @@ float		ps_r2_lowpoly_far				= 40.f;		// distance of full strength (m)
 float		ps_r2_lowpoly_near_strength		= 0.15f;	// strength close to the camera
 float		ps_r2_lowpoly_far_strength		= 1.0f;		// strength far away
 float		ps_r2_lowpoly_shade				= 0.15f;	// facet brightness variation
+float		ps_r2_lowpoly_world_scale		= 0.0f;		// multiplier for environment textures (landscape, buildings), 0 disables
+float		ps_r2_lowpoly_object_scale		= 2.0f;		// multiplier for models (characters, items, props)
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
 float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
@@ -324,6 +326,8 @@ void xrRender_load_postprocess_config()
 		ps_r2_lowpoly_near_strength	= pp_read_float(ini, "lowpoly", "near_strength", ps_r2_lowpoly_near_strength, 0.f, 1.f);
 		ps_r2_lowpoly_far_strength	= pp_read_float(ini, "lowpoly", "far_strength", ps_r2_lowpoly_far_strength, 0.f, 1.f);
 		ps_r2_lowpoly_shade			= pp_read_float(ini, "lowpoly", "shade",		ps_r2_lowpoly_shade,		0.f,	1.f);
+		ps_r2_lowpoly_world_scale	= pp_read_float(ini, "lowpoly", "world_scale", ps_r2_lowpoly_world_scale, 0.f, 4.f);
+		ps_r2_lowpoly_object_scale	= pp_read_float(ini, "lowpoly", "object_scale", ps_r2_lowpoly_object_scale, 0.f, 4.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
 		ps_r2_ps1_fog		= ps1_read_float(ini, "fog",		ps_r2_ps1_fog,			0.5f,	3.f);
@@ -978,6 +982,8 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_lowpoly_near_strength", &ps_r2_lowpoly_near_strength, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_lowpoly_far_strength", &ps_r2_lowpoly_far_strength, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_lowpoly_shade", &ps_r2_lowpoly_shade, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_lowpoly_world_scale", &ps_r2_lowpoly_world_scale, 0.f, 4.f);
+	CMD4(CCC_Float, "r2_lowpoly_object_scale", &ps_r2_lowpoly_object_scale, 0.f, 4.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);

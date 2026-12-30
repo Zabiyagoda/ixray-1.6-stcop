@@ -1,15 +1,16 @@
 #ifndef LOWPOLY_HLSLI
 #define LOWPOLY_HLSLI
 
-// Low poly look for environment textures (R1 static world shaders impl and lmap).
+// Low poly look for R1 textures. Used by environment shaders (impl, lmap) and model shaders (model_def_hq, model_def_lq).
 // The texture is split into triangular facets in UV space. Each facet takes the average colour of
 // its area and its own brightness, so the surface looks faceted. The effect is applied to the
 // texture only, before lighting, so lightmaps and fog are unchanged. There is no screen-space overlay.
-// Strength depends on the distance to the camera: near surfaces get near_strength, far ones get far_strength.
+// Strength depends on the distance to the camera: near gets near_strength, far gets far_strength.
 // Values come from configs/ixray_postprocess.ltx, section [lowpoly].
 // lowpoly_params: x = facet size in texture UV units (0 disables), y = distance where the effect starts (m),
 //                 z = distance of full strength (m), w = facet brightness variation
-// lowpoly_levels: x = strength near, y = strength far
+// lowpoly_levels: x = strength near, y = strength far, z = multiplier for environment textures,
+//                 w = multiplier for models
 uniform float4 lowpoly_params;
 uniform float4 lowpoly_levels;
 
@@ -62,13 +63,14 @@ float3 LowPolyFacetColor(float2 uv, float cell, out float shade)
     return col * 0.25f;
 }
 
-// Base colour with the low poly look applied. orig is the texture sample at uv, dist is the distance to the camera.
-float3 LowPolyBase(float3 orig, float2 uv, float dist)
+// Base colour with the low poly look applied.
+// orig: texture sample at uv, dist: distance to the camera, scale: category multiplier (lowpoly_levels.z or .w).
+float3 LowPolyBase(float3 orig, float2 uv, float dist, float scale)
 {
-    if (lowpoly_params.x <= 0.0f)
+    if (lowpoly_params.x <= 0.0f || scale <= 0.0f)
         return orig;
 
-    const float s = LowPolyStrength(dist);
+    const float s = saturate(LowPolyStrength(dist) * scale);
     if (s <= 0.0f)
         return orig;
 

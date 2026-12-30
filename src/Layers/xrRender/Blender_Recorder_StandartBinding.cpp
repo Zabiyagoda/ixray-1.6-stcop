@@ -317,7 +317,7 @@ static cl_lowpoly_params	binder_lowpoly_params;
 class cl_lowpoly_levels : public RHIShaderConstant::Setup {
 	virtual void setup(RHIShaderConstant* C)
 	{
-		RCache.set_c(C, ps_r2_lowpoly_near_strength, ps_r2_lowpoly_far_strength, 0.f, 0.f);
+		RCache.set_c(C, ps_r2_lowpoly_near_strength, ps_r2_lowpoly_far_strength, ps_r2_lowpoly_world_scale, ps_r2_lowpoly_object_scale);
 	}
 };
 static cl_lowpoly_levels	binder_lowpoly_levels;

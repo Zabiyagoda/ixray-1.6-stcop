@@ -157,6 +157,8 @@ extern ECORE_API float		ps_r2_lowpoly_far;
 extern ECORE_API float		ps_r2_lowpoly_near_strength;
 extern ECORE_API float		ps_r2_lowpoly_far_strength;
 extern ECORE_API float		ps_r2_lowpoly_shade;
+extern ECORE_API float		ps_r2_lowpoly_world_scale;
+extern ECORE_API float		ps_r2_lowpoly_object_scale;
 extern ECORE_API float		ps_r2_ps1_vignette;
 extern ECORE_API float		ps_r2_ps1_desat;
 extern ECORE_API float		ps_r2_ps1_fog;

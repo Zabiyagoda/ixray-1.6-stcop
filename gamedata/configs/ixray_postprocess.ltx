@@ -25,7 +25,7 @@ fog = 1.6
 fog_max_distance = 45.0
 
 [lowpoly]
-; Low poly look for environment textures only (not the screen, not characters or items).
+; Low poly look for R1 textures: environment (world_scale) and models (object_scale). Not the screen.
 ; Each texture is split into flat facets, see gamedata/shaders/r1/lowpoly.hlsli
 ; facet size in texture UV units (0.05..4), 0 disables the effect
 uv_cell = 0.2
@@ -39,3 +39,7 @@ near_strength = 0.15
 far_strength = 1.0
 ; facet brightness variation (0..1)
 shade = 0.15
+; strength multiplier for environment textures: landscape and buildings (0..4), 0 disables them
+world_scale = 0.0
+; strength multiplier for models: characters, items, props (0..4). Multiplies the near and far strength
+object_scale = 2.0

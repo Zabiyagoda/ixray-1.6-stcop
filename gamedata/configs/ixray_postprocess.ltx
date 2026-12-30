@@ -7,16 +7,19 @@
 ; blend amount of the pass, 0 disables it
 strength = 1.0
 ; pixel block size in screen pixels (1..8)
-pixel = 3.0
+pixel = 2.0
 ; colour levels per channel, 0 disables quantisation (0..64)
-colors = 24.0
-; ordered dither amount (0..1)
+colors = 0.0
+; ordered dither amount (0..1), only used when colors > 0
 dither = 0.6
-; scanline darkening amount (0..1)
-scanlines = 0.4
+; animated film grain amount (0..1)
+grain = 0.5
 ; corner darkening amount (0..1)
 vignette = 0.35
 ; desaturation amount (0..1)
 desat = 0.3
 ; fog density multiplier, 1 keeps the weather value (0.5..3)
 fog = 1.6
+; maximum fog distance in metres. The fog is always at least this dense, whatever the weather.
+; Lower values give a thicker, Silent Hill style fog (5..2000)
+fog_max_distance = 45.0

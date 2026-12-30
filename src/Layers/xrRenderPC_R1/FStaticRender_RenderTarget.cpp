@@ -271,8 +271,9 @@ void CRenderTarget::phase_ps1(u32 pass)
 	RCache.set_Element(s_ps1->E[pass]);
 	RCache.set_Geometry(g_fxaa);
 	RCache.set_c("screen_res", _w, _h, ddw, ddh);
-	RCache.set_c("ps1_params", ps_r2_ps1_pixel, ps_r2_ps1_colors, ps_r2_ps1_dither, ps_r2_ps1_scanlines);
+	RCache.set_c("ps1_params", ps_r2_ps1_pixel, ps_r2_ps1_colors, ps_r2_ps1_dither, ps_r2_ps1_grain);
 	RCache.set_c("ps1_params2", ps_r2_ps1_vignette, ps_r2_ps1_desat, ps_r2_ps1_strength, 0.f);
+	RCache.set_c("ps1_seed", float(Device.dwFrame % 4096), 0.f, 0.f, 0.f);
 	RCache.Render(ERHI_PRIMITIVE_TOPOLOGY::TRIANGLE_LIST, Offset, 0, 4, 0, 2);
 }
 

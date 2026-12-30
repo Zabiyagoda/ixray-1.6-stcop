@@ -150,10 +150,11 @@ extern ECORE_API float		ps_r2_ps1_strength;
 extern ECORE_API float		ps_r2_ps1_pixel;
 extern ECORE_API float		ps_r2_ps1_colors;
 extern ECORE_API float		ps_r2_ps1_dither;
-extern ECORE_API float		ps_r2_ps1_scanlines;
+extern ECORE_API float		ps_r2_ps1_grain;
 extern ECORE_API float		ps_r2_ps1_vignette;
 extern ECORE_API float		ps_r2_ps1_desat;
 extern ECORE_API float		ps_r2_ps1_fog;
+extern ECORE_API float		ps_r2_ps1_fog_max_distance;
 extern void						xrRender_load_postprocess_config();
 extern ECORE_API float		ps_r2_bloom_desaturation;				// bloom desaturation (0.1f)
 extern ECORE_API float		ps_r2_bloom_tint_amount;				// bloom tint amount (0.1f)

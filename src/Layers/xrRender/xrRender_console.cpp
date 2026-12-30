@@ -264,15 +264,16 @@ Fvector3	ps_r2_dof					= Fvector3().set(-1.25f, 1.4f, 600.f);
 float		ps_r2_dof_sky				= 30;				//	distance to sky
 float		ps_r2_dof_kernel_size		= 5.0f;						//	7.0f
 
-// PS1 horror look (R1 and R2, see gamedata/shaders/r1/ps1_filter.ps.hlsl and r2/ps1_filter.ps.hlsl)
+// PS1 horror look (R1, see gamedata/shaders/r1/ps1_filter.ps.hlsl)
 float		ps_r2_ps1_strength			= 1.0f;		// blend amount of the pass, 0 disables it
 float		ps_r2_ps1_pixel				= 3.0f;		// pixel block size in screen pixels
 float		ps_r2_ps1_colors			= 24.0f;	// colour levels per channel, 0 disables quantisation
 float		ps_r2_ps1_dither			= 0.6f;		// ordered dither amount
-float		ps_r2_ps1_scanlines			= 0.4f;		// scanline darkening amount
+float		ps_r2_ps1_grain				= 0.5f;		// animated film grain amount
 float		ps_r2_ps1_vignette			= 0.35f;	// corner darkening amount
 float		ps_r2_ps1_desat				= 0.3f;		// desaturation amount
 float		ps_r2_ps1_fog				= 1.6f;		// fog density multiplier, 1 keeps the weather value
+float		ps_r2_ps1_fog_max_distance	= 45.f;		// fog is always at least this dense (metres)
 
 // Data-driven PS1 look. The values are read once from configs/ixray_postprocess.ltx, section [ps1].
 // A mod replaces that file through an add-on, so the original game files are not touched.
@@ -303,10 +304,11 @@ void xrRender_load_postprocess_config()
 		ps_r2_ps1_pixel		= ps1_read_float(ini, "pixel",		ps_r2_ps1_pixel,		1.f,	8.f);
 		ps_r2_ps1_colors	= ps1_read_float(ini, "colors",		ps_r2_ps1_colors,		0.f,	64.f);
 		ps_r2_ps1_dither	= ps1_read_float(ini, "dither",		ps_r2_ps1_dither,		0.f,	1.f);
-		ps_r2_ps1_scanlines	= ps1_read_float(ini, "scanlines",	ps_r2_ps1_scanlines,	0.f,	1.f);
+		ps_r2_ps1_grain		= ps1_read_float(ini, "grain",		ps_r2_ps1_grain,		0.f,	1.f);
 		ps_r2_ps1_vignette	= ps1_read_float(ini, "vignette",	ps_r2_ps1_vignette,	0.f,	1.f);
 		ps_r2_ps1_desat		= ps1_read_float(ini, "desat",		ps_r2_ps1_desat,		0.f,	1.f);
 		ps_r2_ps1_fog		= ps1_read_float(ini, "fog",		ps_r2_ps1_fog,			0.5f,	3.f);
+		ps_r2_ps1_fog_max_distance = ps1_read_float(ini, "fog_max_distance", ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
 	}
 	FS.r_close(R);
 }
@@ -950,10 +952,11 @@ void		xrRender_initconsole	()
 	CMD4(CCC_Float, "r2_ps1_pixel", &ps_r2_ps1_pixel, 1.f, 8.f);
 	CMD4(CCC_Float, "r2_ps1_colors", &ps_r2_ps1_colors, 0.f, 64.f);
 	CMD4(CCC_Float, "r2_ps1_dither", &ps_r2_ps1_dither, 0.f, 1.f);
-	CMD4(CCC_Float, "r2_ps1_scanlines", &ps_r2_ps1_scanlines, 0.f, 1.f);
+	CMD4(CCC_Float, "r2_ps1_grain", &ps_r2_ps1_grain, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_vignette", &ps_r2_ps1_vignette, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_desat", &ps_r2_ps1_desat, 0.f, 1.f);
 	CMD4(CCC_Float, "r2_ps1_fog", &ps_r2_ps1_fog, 0.5f, 3.f);
+	CMD4(CCC_Float, "r2_ps1_fog_max_distance", &ps_r2_ps1_fog_max_distance, 5.f, 2000.f);
 	CMD4(CCC_Float, "r4_vslr_distance", &ps_r4_vslr_distance, 0.4f, 1.f);
 
 	// IX-Ray
